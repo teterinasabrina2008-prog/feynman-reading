@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Reading Studio — Feynman, Chapter 3: Who Stole the Door?</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #efede6;
+      --text: #1e2229;
+      --text-muted: #5a6270;
+      --primary: #2554c7;
+      --primary-soft: #e8effd;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --border: #dcd8cc;
+      --shadow: 0 4px 18px rgba(20, 25, 35, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #13161c;
+      --surface: #1b2029;
+      --surface-alt: #242a36;
+      --text: #edf0f5;
+      --text-muted: #9aa3b2;
+      --primary: #6390ff;
+      --primary-soft: #1e2b4a;
+      --accent: #f59e0b;
+      --accent-soft: #382b12;
+      --success: #4ade80;
+      --success-soft: #143322;
+      --danger: #f87171;
+      --border: #2f3645;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pill.highlight {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    nav.tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s;
+    }
+
+    .tab-btn:hover { border-color: var(--primary); }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 24px auto 80px;
+      padding: 0 20px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { opacity: 0.92; }
+    .btn.success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+    /* Reader styles */
+    .episode-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ep-chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .ep-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .episode-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .episode-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .page-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .para-block {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .para-block:hover { border-color: var(--border); }
+
+    .en-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      line-height: 1.78;
+      margin-bottom: 10px;
+    }
+
+    .glossary-term {
+      background: var(--accent-soft);
+      color: inherit;
+      border-bottom: 2px solid var(--accent);
+      padding: 0 3px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .glossary-term.saved {
+      background: var(--success-soft);
+      border-bottom-color: var(--success);
+    }
+
+    .para-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ru-text {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      display: none;
+    }
+
+    .ru-text.visible { display: block; }
+
+    .episode-summary {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--primary-soft);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* Word Popup Modal */
+    .word-popover {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.22);
+      z-index: 200;
+      display: none;
+    }
+
+    .word-popover.open { display: block; animation: fadeIn 0.15s ease; }
+
+    /* Vocabulary Trainer */
+    .vocab-modes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .flashcard-stage {
+      max-width: 620px;
+      margin: 24px auto;
+      text-align: center;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 26px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .fc-word { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+    .fc-ipa { font-size: 1rem; color: var(--text-muted); margin: 6px 0 14px; font-family: monospace; }
+    .fc-ru { font-size: 1.35rem; font-weight: 700; color: var(--success); margin-bottom: 10px; }
+    .fc-ctx { font-style: italic; color: var(--text-muted); font-size: 0.92rem; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .vocab-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quiz-box {
+      max-width: 680px;
+      margin: 20px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); }
+
+    /* Q&A and Retelling */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .model-answer {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--success-soft);
+      border-radius: 10px;
+      display: none;
+    }
+
+    .model-answer.visible { display: block; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .connector-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin: 3px;
+      cursor: pointer;
+    }
+
+    .connector-chip:hover { opacity: 0.85; }
+
+    .speech-output {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 12px;
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      line-height: 1.75;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Home Reading Studio: R. Feynman — «Who Stole the Door?»</h1>
+        <p>Интерактивная подготовка: полный текст, перевод, 49 терминов, Q&A, пересказ и устный ответ</p>
+      </div>
+      <div class="stats-bar">
+        <span class="pill highlight" id="savedCountPill">⭐ Запомнено слов: 0 / 49</span>
+        <span class="pill" id="masteredCountPill">✅ Выучено в тестах: 0 / 49</span>
+        <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙 Тёмная тема</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('reader', this)">1. Текст и перевод</button>
+      <button class="tab-btn" onclick="switchTab('vocab', this)">2. Словарь (49 слов)</button>
+      <button class="tab-btn" onclick="switchTab('qa', this)">3. Вопросы (18 Q&A)</button>
+      <button class="tab-btn" onclick="switchTab('retell', this)">4. Пересказ</button>
+      <button class="tab-btn" onclick="switchTab('speaking', this)">5. Ответ на паре (Мнение + Слова)</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: READER -->
+    <section id="tab-reader" class="section active">
+      <div class="toolbar">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn primary" onclick="toggleAllTranslations(true)">👁 Показать все переводы</button>
+          <button class="btn" onclick="toggleAllTranslations(false)">🙈 Скрыть все переводы (Режим чтения)</button>
+        </div>
+        <div style="font-size:0.84rem; color:var(--text-muted);">
+          💡 Нажимайте на <span class="glossary-term">подсвеченные слова</span>, чтобы увидеть транскрипцию, перевод и добавить в свой список!
+        </div>
+      </div>
+
+      <div class="episode-nav" id="episodeNav"></div>
+      <div id="readerContainer"></div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY -->
+    <section id="tab-vocab" class="section">
+      <div class="toolbar">
+        <div class="vocab-modes">
+          <button class="btn primary" id="vModeList" onclick="setVocabMode('list')">📋 Весь список</button>
+          <button class="btn" id="vModeCards" onclick="setVocabMode('cards')">🃏 3D-карточки</button>
+          <button class="btn" id="vModeContext" onclick="setVocabMode('context')">✍️ Пропуски в контексте</button>
+          <button class="btn" id="vModeQuiz" onclick="setVocabMode('quiz')">⚡ Блиц-тест EN ↔ RU</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="vocabFilter" onchange="renderVocab()" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-weight:600;">
+            <option value="all">Все слова (49)</option>
+            <option value="science">A. Science, Physics & Math (39)</option>
+            <option value="university">B. University Vocabulary (10)</option>
+            <option value="saved">⭐ Мои отмеченные слова</option>
+            <option value="unmastered">🔥 Ещё не выученные</option>
+          </select>
+        </div>
+      </div>
+      <div id="vocabWorkspace"></div>
+    </section>
+
+    <!-- TAB 3: Q&A -->
+    <section id="tab-qa" class="section">
+      <div class="toolbar">
+        <div>
+          <strong>Вопросы по содержанию главы (18 вопросов)</strong>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Попробуйте сначала сформулировать ответ сами, а затем откройте эталонный ответ и прослушайте произношение.</div>
+        </div>
+        <button class="btn primary" onclick="toggleAllQA()">👁 Открыть / Скрыть все ответы</button>
+      </div>
+      <div id="qaContainer"></div>
+    </section>
+
+    <!-- TAB 4: RETELLING -->
+    <section id="tab-retell" class="section">
+      <div class="toolbar">
+        <div>
+          <strong>Конструктор пересказа всей главы</strong>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Переключайтесь между полным планом и «Режимом суфлёра» (только опорные слова).</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn primary" id="cueToggleBtn" onclick="toggleCueMode()">🎯 Режим суфлёра: ВЫКЛ</button>
+          <button class="btn" onclick="speakText(document.getElementById('retellingDraft').value)">🔊 Озвучить мой пересказ</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div id="retellingSteps"></div>
+        <div>
+          <div class="qa-card" style="position:sticky; top:110px;">
+            <h3>Ваш черновик пересказа (сохраняется автоматически)</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">Нажмите на любую фразу-связку ниже, чтобы вставить её в текст:</p>
+            <div id="connectorsBox" style="margin:10px 0;"></div>
+            <textarea id="retellingDraft" rows="16" placeholder="Начните составлять свой пересказ здесь или нажимайте на кнопки «+ Добавить в черновик» у эпизодов слева..."></textarea>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button class="btn primary" onclick="fillFullRetellingTemplate()">✨ Вставить готовый связный пересказ (B1–B2)</button>
+              <button class="btn" onclick="clearRetellingDraft()">🗑 Очистить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SPEAKING PREP -->
+    <section id="tab-speaking" class="section">
+      <div class="two-col">
+        <div class="qa-card">
+          <h2>1. Что мне больше всего понравилось в главе</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:6px 0 14px;">Выберите 1–2 любимых эпизода и причины — тренажёр соберёт естественный устный ответ на английском:</p>
+
+          <strong>Выберите эпизоды:</strong>
+          <div id="favEpisodesCheckboxes" style="margin:8px 0 14px; display:grid; gap:6px;"></div>
+
+          <strong>Почему именно это понравилось:</strong>
+          <div id="favReasonsCheckboxes" style="margin:8px 0 14px; display:grid; gap:6px;"></div>
+
+          <button class="btn primary" onclick="speakText(document.getElementById('favSpeechEn').innerText)">🔊 Прослушать мой ответ</button>
+
+          <div class="speech-output" id="favSpeechEn"></div>
+          <div style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);" id="favSpeechRu"></div>
+        </div>
+
+        <div class="qa-card">
+          <h2>2. Какие слова я запомнила и их перевод</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin:6px 0 14px;">
+            Сюда автоматически попадают слова, которые вы отметили звёздочкой (⭐) при чтении или в словаре.
+          </p>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn primary" onclick="speakText(document.getElementById('wordsSpeechEn').innerText)">🔊 Озвучить рассказ о словах</button>
+            <button class="btn accent" onclick="startSelfCheckModal()">🎯 Проверить себя перед парой!</button>
+          </div>
+
+          <div class="speech-output" id="wordsSpeechEn"></div>
+          <div style="margin-top:12px;" id="savedWordsTable"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Word Popover -->
+  <div class="word-popover" id="wordPopover">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+      <div>
+        <div style="font-size:1.2rem; font-weight:800; color:var(--primary);" id="popWord"></div>
+        <div style="font-family:monospace; color:var(--text-muted); font-size:0.9rem;" id="popIpa"></div>
+      </div>
+      <button class="btn" onclick="closePopover()" style="padding:3px 8px;">✕</button>
+    </div>
+    <div style="font-size:1.1rem; font-weight:700; margin:10px 0 6px; color:var(--success);" id="popRu"></div>
+    <div style="font-size:0.85rem; font-style:italic; color:var(--text-muted); margin-bottom:12px;" id="popCtx"></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn" id="popSpeakBtn">🔊 Произнести</button>
+      <button class="btn primary" id="popSaveBtn">⭐ Запомнить слово</button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA: 49 GLOSSARY ITEMS ====================
+    const GLOSSARY = [
+      // A. Science, Physics and Mathematics (1-39)
+      { id: 1, cat: 'science', term: "theoretical physics", ipa: "/ˌθɪəˈretɪkl ˈfɪzɪks/", ru: "теоретическая физика", ctx: "...studying for their theoretical physics course. (p. 5)" },
+      { id: 2, cat: 'science', term: "Bernoulli's equation", ipa: "/bɜːˈnuːliz ɪˈkweɪʒn/", ru: "уравнение Бернулли", ctx: "...it was Bernoulli's equation that I meant... (p. 5)" },
+      { id: 3, cat: 'science', term: "equation", ipa: "/ɪˈkweɪʒn/", ru: "уравнение", ctx: "Why don't you use the Baronallai's equation? (p. 5)" },
+      { id: 4, cat: 'science', term: "to solve a problem", ipa: "/sɒlv ə ˈprɒbləm/", ru: "решить задачу", ctx: "...and it solved the problem. (p. 5)", match: ["solved the problem", "solve the problem", "solve a problem"] },
+      { id: 5, cat: 'science', term: "encyclopedia", ipa: "/ɪnˌsaɪkləˈpiːdiə/", ru: "энциклопедия", ctx: "...read all this stuff in the encyclopedia... (p. 5)" },
+      { id: 6, cat: 'science', term: "to pronounce", ipa: "/prəˈnaʊns/", ru: "произносить", ctx: "...learning how to pronounce things. (p. 5)", match: ["to pronounce", "pronounce"] },
+      { id: 7, cat: 'science', term: "calculus", ipa: "/ˈkælkjələs/", ru: "математический анализ", ctx: "...take the first-year calculus exam... (p. 1)" },
+      { id: 8, cat: 'science', term: "radian", ipa: "/ˈreɪdiən/", ru: "радиан", ctx: "...about a radian off of where it was supposed to go. (p. 4)" },
+      { id: 9, cat: 'science', term: "French curve", ipa: "/frentʃ kɜːv/", ru: "лекало", ctx: "...picked up a French curve... (p. 7)" },
+      { id: 10, cat: 'science', term: "curve", ipa: "/kɜːv/", ru: "кривая", ctx: "...a piece of plastic for drawing smooth curves... (p. 7)", match: ["curves", "curve"] },
+      { id: 11, cat: 'science', term: "formula", ipa: "/ˈfɔːmjələ/", ru: "формула", ctx: "...have some special formula? (p. 7)" },
+      { id: 12, cat: 'science', term: "tangent", ipa: "/ˈtændʒənt/", ru: "касательная", ctx: "...the tangent is horizontal. (p. 7)" },
+      { id: 13, cat: 'science', term: "horizontal", ipa: "/ˌhɒrɪˈzɒntl/", ru: "горизонтальный", ctx: "...the tangent is horizontal. (p. 7)" },
+      { id: 14, cat: 'science', term: "derivative", ipa: "/dɪˈrɪvətɪv/", ru: "производная", ctx: "...the derivative (tangent) of the minimum... (p. 7)" },
+      { id: 15, cat: 'science', term: "minimum / lowest point", ipa: "/ˈmɪnɪməm/", ru: "минимум / наименьшая точка", ctx: "...at the lowest point on each curve... (p. 7)", match: ["lowest point", "minimum"] },
+      { id: 16, cat: 'science', term: "zero", ipa: "/ˈzɪərəʊ/", ru: "ноль", ctx: "...(lowest point) of any curve is zero (horizontal). (p. 7)" },
+      { id: 17, cat: 'science', term: "to put two and two together", ipa: "/pʊt tuː ænd tuː təˈɡeðə/", ru: "сопоставить факты, сделать вывод", ctx: "They didn't put two and two together. (p. 7)", match: ["put two and two together"] },
+      { id: 18, cat: 'science', term: "rote (learning)", ipa: "/rəʊt/", ru: "зубрёжка", ctx: "...they learn by some other way—by rote... (p. 7)", match: ["by rote", "rote"] },
+      { id: 19, cat: 'science', term: "fragile", ipa: "/ˈfrædʒaɪl/", ru: "хрупкий, непрочный", ctx: "Their knowledge is so fragile! (p. 7)" },
+      { id: 20, cat: 'science', term: "gravity", ipa: "/ˈɡrævəti/", ru: "гравитация, тяготение", ctx: "...who was surely working with gravity all the time. (p. 7)" },
+      { id: 21, cat: 'science', term: "gravitational field", ipa: "/ˌɡrævɪˈteɪʃənl fiːld/", ru: "гравитационное поле", ctx: "...the higher something is in a gravitational field... (p. 7)" },
+      { id: 22, cat: 'science', term: "to blast off", ipa: "/blɑːst ɒf/", ru: "стартовать (о ракете)", ctx: "You blast off in a rocket... (p. 7)", match: ["blast off"] },
+      { id: 23, cat: 'science', term: "clock on board", ipa: "/klɒk ɒn bɔːd/", ru: "бортовые часы", ctx: "...a rocket which has a clock on board... (p. 7)" },
+      { id: 24, cat: 'science', term: "speed", ipa: "/spiːd/", ru: "скорость", ctx: "...the speed slows your clock down. (p. 7)" },
+      { id: 25, cat: 'science', term: "height", ipa: "/haɪt/", ru: "высота", ctx: "...what program of speed and height... (p. 8)" },
+      { id: 26, cat: 'science', term: "maximum", ipa: "/ˈmæksɪməm/", ru: "максимум", ctx: "...you get the maximum time on your clock? (p. 8)" },
+      { id: 27, cat: 'science', term: "shell", ipa: "/ʃel/", ru: "снаряд", ctx: "...the time it takes the shell to go up and come down... (p. 8)" },
+      { id: 28, cat: 'science', term: "fundamental principle", ipa: "/ˌfʌndəˈmentl ˈprɪnsəpl/", ru: "фундаментальный принцип", ctx: "It's the fundamental principle of Einstein's gravity... (p. 8)" },
+      { id: 29, cat: 'science', term: "proper time", ipa: "/ˈprɒpə taɪm/", ru: "собственное время", ctx: "...what's called the \"proper time\" is at a maximum... (p. 8)" },
+      { id: 30, cat: 'science', term: "actual curve", ipa: "/ˈæktʃuəl kɜːv/", ru: "реальная траектория (мировая линия)", ctx: "...is at a maximum for the actual curve. (p. 8)" },
+      { id: 31, cat: 'science', term: "motion of matter", ipa: "/ˈməʊʃn əv ˈmætə/", ru: "движение вещества (тел)", ctx: "...the answer is the real motion of matter. (p. 8)" },
+      { id: 32, cat: 'science', term: "to recognize", ipa: "/ˈrekəɡnaɪz/", ru: "узнавать", ctx: "...he didn't recognize it. (p. 8)", match: ["recognize"] },
+      { id: 33, cat: 'science', term: "to leak", ipa: "/liːk/", ru: "протекать", ctx: "...no water leaks out because no air can come in... (p. 8)", match: ["leaks out", "leak"] },
+      { id: 34, cat: 'science', term: "rim", ipa: "/rɪm/", ru: "край (стакана)", ctx: "...the rim is too close to the table for that. (p. 8)" },
+      { id: 35, cat: 'science', term: "upside down", ipa: "/ˌʌpsaɪd ˈdaʊn/", ru: "вверх дном", ctx: "...turned it over so it was upside down... (p. 8)" },
+      { id: 36, cat: 'science', term: "telephone wires", ipa: "/ˈtelɪfəʊn ˈwaɪəz/", ru: "телефонные провода", ctx: "Where there's more wires, it's going toward the central station. (p. 3)" },
+      { id: 37, cat: 'science', term: "clue", ipa: "/kluː/", ru: "улика, подсказка", ctx: "...had left so many clues... (p. 10)", match: ["clues", "clue"] },
+      { id: 38, cat: 'science', term: "to figure out", ipa: "/ˈfɪɡər aʊt/", ru: "сообразить, вычислить", ctx: "I immediately figured out what the idea was. (p. 9)", match: ["figured out", "figure out"] },
+      { id: 39, cat: 'science', term: "innovation", ipa: "/ˌɪnəˈveɪʃn/", ru: "нововведение", ctx: "...innovation is a very difficult thing in the real world. (p. 1)" },
+
+      // B. University Vocabulary (40-49)
+      { id: 40, cat: 'university', term: "freshman", ipa: "/ˈfreʃmən/", ru: "первокурсник", ctx: "...the new freshmen to be their pledges... (p. 1)", match: ["freshmen", "freshman"] },
+      { id: 41, cat: 'university', term: "sophomore", ipa: "/ˈsɒfəmɔː/", ru: "второкурсник", ctx: "...freshman versus sophomore mudeo... (p. 3)", match: ["sophomores", "sophomore"] },
+      { id: 42, cat: 'university', term: "junior", ipa: "/ˈdʒuːniə/", ru: "третьекурсник", ctx: "I was a junior by this time... (p. 5)" },
+      { id: 43, cat: 'university', term: "senior", ipa: "/ˈsiːniə/", ru: "студент-выпускник", ctx: "...they were both seniors... (p. 5)", match: ["seniors", "senior"] },
+      { id: 44, cat: 'university', term: "course", ipa: "/kɔːs/", ru: "курс (предмет)", ctx: "...so I wouldn't have to take the course... (p. 1)" },
+      { id: 45, cat: 'university', term: "grade level", ipa: "/ɡreɪd ˈlevl/", ru: "уровень успеваемости", ctx: "Everyone had to have a grade level of at least... (p. 2)" },
+      { id: 46, cat: 'university', term: "fraternity", ipa: "/frəˈtɜːnəti/", ru: "студенческое братство", ctx: "...a Jewish fraternity. (p. 1)", match: ["fraternities", "fraternity"] },
+      { id: 47, cat: 'university', term: "pledge", ipa: "/pledʒ/", ru: "кандидат в члены братства", ctx: "...get the new freshmen to be their pledges... (p. 1)", match: ["pledges", "pledge"] },
+      { id: 48, cat: 'university', term: "roommate", ipa: "/ˈruːmmeɪt/", ru: "сосед по комнате", ctx: "I later became their roommate. (p. 1)", match: ["roommates", "roommate"] },
+      { id: 49, cat: 'university', term: "mechanical drawing class", ipa: "/mɪˈkænɪkl ˈdrɔːɪŋ klɑːs/", ru: "урок технического черчения", ctx: "...in mechanical drawing class, some joker... (p. 7)" }
+    ];
+
+    // ==================== DATA: FULL CHAPTER EPISODES (PAGES 1-11) ====================
+    const EPISODES = [
+      {
+        id: 'ep0',
+        title: 'Вступление: Телефонный коммутатор и цена инноваций',
+        pages: 'стр. 1',
+        summaryEn: 'At his aunt’s hotel, young Feynman improved the telephone switchboard to answer calls faster, but his aunt got furious because the system seemed too complicated. He realized that innovation is difficult in the real world.',
+        summaryRu: 'В отеле своей тёти юный Фейнман усовершенствовал телефонный коммутатор, чтобы быстрее отвечать на звонки, но тётя разозлилась, не разобравшись в системе. Он понял, что внедрять новшества в реальном мире очень непросто.',
+        paragraphs: [
+          {
+            en: `Then I put the telephone talking piece up on top of the desk, so I could reach it from the front. Now, when a call came, I could tell which flap was down by which piece of paper was up, so I could answer the phone appropriately, from the front, to save time. Of course I still had to go around back to switch it in, but at least I was answering it. I'd say, "Just a moment," and then go around to switch it in.`,
+            ru: `Тогда я положил разговорную трубку телефона наверх, на стол, чтобы до неё можно было дотянуться спереди. Теперь, когда поступал звонок, я мог по поднятой бумажке определить, какой клапан опустился, и сразу ответить на звонок спереди, чтобы сэкономить время. Конечно, мне всё равно приходилось обходить стол сзади, чтобы переключить линию, но по крайней мере я сразу отвечал. Я говорил: «Одну минутку», а затем обходил стол и соединял.`
+          },
+          {
+            en: `I thought that was perfect, but the boss came by one day, and she wanted to answer the phone, and she couldn't figure it out—too complicated. "What are all these papers doing? Why is the telephone on this side? Why don't you... raaaaaaaa!"`,
+            ru: `Я думал, что это идеально, но однажды зашла начальница, захотела ответить на звонок и не смогла разобраться — слишком сложно. «Что здесь делают все эти бумажки? Почему телефон с этой стороны? Почему бы тебе не... р-р-р-а-а-а!»`
+          },
+          {
+            en: `I tried to explain—it was my own aunt—that there was no reason not to do that, but you can't say that to anybody who's smart, who runs a hotel! I learned there that innovation is a very difficult thing in the real world.`,
+            ru: `Я попытался объяснить — это была моя родная тётя, — что нет никаких причин так не делать, но разве такое объяснишь человеку «умному», который управляет отелем! Там я усвоил, что нововведения — очень сложная штука в реальном мире.`
+          }
+        ]
+      },
+      {
+        id: 'ep1',
+        title: '1. Поступление в MIT и выбор студенческого братства',
+        pages: 'стр. 1–2',
+        summaryEn: 'At MIT, Feynman joined the Jewish fraternity Phi Beta Delta, whose members had made a compromise: the studious guys helped everyone pass their courses, while the social guys taught the nerds how to dance and get dates.',
+        summaryRu: 'В MIT Фейнман вступил в еврейское братство Phi Beta Delta, где незадолго до этого заключили компромисс: «ботаники» помогали всем с учёбой, а тусовщики учили скромных ребят танцевать и знакомиться с девушками.',
+        paragraphs: [
+          {
+            en: `Who Stole the Door? At MIT the different fraternities all had "smokers" where they tried to get the new freshmen to be their pledges, and the summer before I went to MIT I was invited to a meeting in New York of Phi Beta Delta, a Jewish fraternity. In those days, if you were Jewish or brought up in a Jewish family, you didn't have a chance in any other fraternity. Nobody else would look at you. I wasn't particularly looking to be with other Jews, and the guys from the Phi Beta Delta fraternity didn't care how Jewish I was—in fact, I didn't believe anything about that stuff, and was certainly not in any way religious. Anyway, some guys from the fraternity asked me some questions and gave me a little bit of advice—that I ought to take the first-year calculus exam so I wouldn't have to take the course—which turned out to be good advice. I liked the fellas who came down to New York from the fraternity, and the two guys who talked me into it, I later became their roommate.`,
+            ru: `«Кто украл дверь?» В Массачусетском технологическом институте (MIT) разные студенческие братства устраивали «смокеры» (встречи-знакомства), пытаясь заполучить новых первокурсников в кандидаты. Летом перед поступлением в MIT меня пригласили в Нью-Йорке на встречу еврейского братства Phi Beta Delta. В те времена, если ты был евреем или вырос в еврейской семье, у тебя не было шансов попасть ни в какое другое братство — никто другой на тебя бы и не посмотрел. Я не стремился специально быть среди евреев, да и парням из Phi Beta Delta было всё равно, насколько я соблюдающий еврей — на самом деле я во всё это не верил и уж точно не был религиозен. Так или иначе, ребята из братства задали мне пару вопросов и дали дельный совет: сдать экзамен по матанализу за первый курс экстерном, чтобы не ходить на этот предмет, — и совет оказался отличным. Мне понравились парни, приехавшие в Нью-Йорк из братства, и позже я стал соседом по комнате тех двоих, которые меня уговорили.`
+          },
+          {
+            en: `There was another Jewish fraternity at MIT, called "SAM," and their idea was to give me a ride up to Boston and I could stay with them. I accepted the ride, and stayed upstairs in one of the rooms that first night. The next morning I looked out the window and saw the two guys from the other fraternity (that I met in New York) walking up the steps. Some guys from the Sigma Alpha Mu ran out to talk to them and there was a big discussion.`,
+            ru: `В MIT было ещё одно еврейское братство под названием «SAM» (Sigma Alpha Mu), и они предложили подвезти меня до Бостона и поселить у себя. Я согласился и переночевал в одной из комнат наверху. На следующее утро я выглянул в окно и увидел тех двух парней из другого братства (с которыми познакомился в Нью-Йорке), поднимавшихся по ступенькам. Ребята из Sigma Alpha Mu выбежали к ним навстречу, и завязался жаркий спор.`
+          },
+          {
+            en: `I yelled out the window, "Hey, I'm supposed to be with those guys!" and I rushed out of the fraternity without realizing that they were all operating, competing for my pledge. I didn't have any feelings of gratitude for the ride, or anything.`,
+            ru: `Я крикнул из окна: «Эй, я вообще-то должен быть с теми парнями!» — и выскочил из дома братства, даже не понимая, что они все вели тонкую игру, конкурируя за моё вступление. У меня не возникло никакого чувства обязанности за то, что меня подвезли.`
+          },
+          {
+            en: `The Phi Beta Delta fraternity had almost collapsed the year before, because there were two different cliques that had split the fraternity in half. There was a group of socialite characters, who liked to have dances and fool around in their cars afterwards, and so on, and there was a group of guys who did nothing but study, and never went to the dances.`,
+            ru: `Братство Phi Beta Delta чуть не развалилось годом ранее, потому что раскололось пополам на две враждующие компании. Одна группа состояла из светских тусовщиков, любивших танцы и развлечения в машинах после них, а другая — из парней, которые только и делали, что учились, и никогда не ходили на вечеринки.`
+          },
+          {
+            en: `Just before I came to the fraternity they had had a big meeting and had made an important compromise. They were going to get together and help each other out. Everyone had to have a grade level of at least such-and-such. If they were sliding behind, the guys who studied all the time would teach them and help them do their work. On the other side, everybody had to go to every dance. If a guy didn't know how to get a date, the other guys would get him a date. If the guy didn't know how to dance, they'd teach him to dance. One group was teaching the other how to think, while the other guys were teaching them how to be social.`,
+            ru: `Как раз перед моим приходом они провели большое собрание и пришли к важному компромиссу: объединиться и помогать друг другу. У каждого уровень успеваемости должен был быть не ниже определённого порога. Если кто-то отставал, «ботаники» подтягивали его и помогали с учёбой. С другой стороны, все были обязаны ходить на каждые танцы. Если парень не знал, как пригласить девушку, остальные находили ему пару. Если не умел танцевать — учили танцевать. Одна группа учила другую думать, а вторая учила первую общаться в обществе.`
+          }
+        ]
+      },
+      {
+        id: 'ep2',
+        title: '2. Уроки светской жизни и история с официанткой',
+        pages: 'стр. 2–3',
+        summaryEn: 'Shy Feynman proudly invited a nice restaurant waitress to the fraternity dance on his own, but the snobbish upperclassmen thought she was not "proper," talked her out of it, and found him another girl.',
+        summaryRu: 'Застенчивый Фейнман сам набрался смелости и пригласил на бал братства симпатичную официантку, но снобы-старшекурсники сочли это «неприличным», отговорили девушку и нашли ему другую пару.',
+        paragraphs: [
+          {
+            en: `That was just right for me, because I was not very good socially. I was so timid that when I had to take the mail out and walk past some seniors sitting on the steps with some girls, I was petrified: I didn't know how to walk past them! And it didn't help any when a girl would say, "Oh, he's cute!"`,
+            ru: `Для меня это было то что надо, потому что в общении я был не силён. Я был настолько робким, что, когда мне нужно было вынести почту и пройти мимо старшекурсников, сидящих на ступеньках с девушками, я буквально цепенел: я не знал, как мимо них пройти! И легче не становилось, когда какая-нибудь девушка говорила: «Ой, какой он миленький!»`
+          },
+          {
+            en: `It was only a little while after that the sophomores brought their girlfriends and their girlfriends' friends over to teach us to dance. Much later, one of the guys taught me how to drive his car. They worked very hard to get us intellectual characters to socialize and be more relaxed, and vice versa. It was a good balancing out.`,
+            ru: `Вскоре после этого второкурсники привели своих девушек и их подруг, чтобы научить нас танцевать. Гораздо позже один из парней научил меня водить его машину. Они очень старались раскрепостить нас, «интеллектуалов», и наоборот. Получался отличный баланс.`
+          },
+          {
+            en: `I had some difficulty understanding what exactly it meant to be "social." Soon after these social guys had taught me how to meet girls, I saw a nice waitress in a restaurant where I was eating by myself one day. With great effort I finally got up enough nerve to ask her to be my date at the next fraternity dance, and she said yes. Back at the fraternity, when we were talking about the dates for the next dance, I told the guys I didn't need a date this time—I had found one on my own. I was very proud of myself.`,
+            ru: `Мне было трудновато понять, что именно значит «быть светским». Вскоре после того, как эти общительные ребята научили меня знакомиться с девушками, я увидел милую официантку в ресторане, где обедал один. С огромным усилием я наконец набрался храбрости пригласить её на следующие танцы в братстве, и она согласилась. Вернувшись в братство, когда зашёл разговор о парах на предстоящий вечер, я сказал ребятам, что мне пара не нужна — я нашёл её сам. Я ужасно собой гордился.`
+          },
+          {
+            en: `When the upperclassmen found out my date was a waitress, they were horrified. They told me that was not possible; they would get me a "proper" date. They made me feel as though I had strayed, that I was amiss. They decided to take over the situation. They went to the restaurant, found the waitress, talked her out of it, and got me another girl. They were trying to educate their "wayward son," so to speak, but they were wrong, I think. I was only a freshman then, and I didn't have enough confidence yet to stop them from breaking my date.`,
+            ru: `Когда старшекурсники узнали, что моя спутница — официантка, они пришли в ужас. Они заявили, что это невозможно, и пообещали найти мне «подходящую» девушку. Они заставили меня почувствовать, будто я сбился с пути и поступил неправильно. Они взяли дело в свои руки: пошли в ресторан, нашли ту официантку, отговорили её идти и нашли мне другую девушку. Они пытались воспитать своего «заблудшего сына», так сказать, но, по-моему, были неправы. Тогда я был всего лишь первокурсником, и мне ещё не хватало уверенности, чтобы помешать им расстроить моё свидание.`
+          }
+        ]
+      },
+      {
+        id: 'ep3',
+        title: '3. Посвящение у замёрзшего озера и смекалка Мориса Мейера',
+        pages: 'стр. 3',
+        summaryEn: 'During winter hazing, blindfolded freshmen were left by a frozen lake in the middle of nowhere. While everyone panicked, the constantly joking Maurice Meyer noticed that telephone wires increase in number toward the central station and led them straight back to town.',
+        summaryRu: 'Во время зимнего посвящения первокурсников с завязанными глазами бросили у замёрзшего озера в глуши. Пока все паниковали, балагур Морис Мейер сообразил пойти в ту сторону, где на столбах больше телефонных проводов (к центральной станции), и безошибочно вывел всех в город.',
+        paragraphs: [
+          {
+            en: `When I became a pledge they had various ways of hazing. One of the things they did was to take us, blindfolded, far out into the countryside in the dead of winter and leave us by a frozen lake about a hundred feet apart. We were in the middle of absolutely nowhere—no houses, no nothing—and we were supposed to find our way back to the fraternity. We were a little bit scared, because we were young, and we didn't say much—except for one guy, whose name was Maurice Meyer: you couldn't stop him from joking around, making dumb puns, and having this happy-go-lucky attitude of "Ha, ha, there's nothing to worry about. Isn't this fun!"`,
+            ru: `Когда я стал кандидатом в члены братства, нам устраивали разные испытания. Однажды нас с завязанными глазами увезли далеко за город в разгар зимы и оставили у замёрзшего озера в сотне футов друг от друга. Мы оказались буквально у чёрта на куличках — ни домов, ничего вокруг, — и должны были сами найти дорогу обратно в братство. Нам было страшновато, ведь мы были совсем молодыми, и мы почти молчали — кроме одного парня по имени Морис Мейер: его невозможно было остановить, он постоянно шутил, отпускал глупые каламбуры и вёл себя беспечно: «Ха-ха, не о чем волноваться! Разве не весело?!»`
+          },
+          {
+            en: `We were getting mad at Maurice. He was always walking a little bit behind and laughing at the whole situation, while the rest of us didn't know how we were ever going to get out of this. We came to an intersection not far from the lake—there were still no houses or anything—and the rest of us were discussing whether we should go this way or that way, when Maurice caught up to us and said, "Go this way." "What the hell do you know, Maurice?" we said, frustrated. "You're always making these jokes. Why should we go this way?" "Simple: Look at the telephone lines. Where there's more wires, it's going toward the central station." This guy, who looked like he wasn't paying attention to anything, had come up with a terrific idea! We walked straight into town without making an error.`,
+            ru: `Мы начали злиться на Мориса. Он всё время плёлся чуть позади и смеялся над всей ситуацией, пока остальные ломали голову, как вообще отсюда выбраться. Недалеко от озера мы вышли на перекрёсток — вокруг по-прежнему не было ни души, ни домов — и стали спорить, куда идти, направо или налево. Тут нас догнал Морис и сказал: «Идём сюда». «Да что ты вообще понимаешь, Морис?! — раздражённо ответили мы. — Вечно ты шутишь. Почему мы должны идти сюда?» «Элементарно: посмотрите на телефонные линии. Там, где проводов больше, линия идёт к центральной станции». Этот парень, который с виду ни на что не обращал внимания, выдал гениальную идею! Мы вышли прямиком в город, ни разу не сбившись с пути.`
+          }
+        ]
+      },
+      {
+        id: 'ep4',
+        title: '4. Ночное похищение второкурсниками и репутация Фейнмана',
+        pages: 'стр. 3–4',
+        summaryEn: 'Before the freshman-sophomore mud competition, sophomores kidnapped the freshmen. Determined not to look like a "sissy," Feynman fought fiercely before being tied up, earning a tough reputation—even though he showed up dirty and stiff-necked to ROTC inspection the next day.',
+        summaryRu: 'Накануне грязевых состязаний второкурсники похитили первокурсников. Не желая прослыть «слабаком», Фейнман отчаянно сопротивлялся, прежде чем его связали, и заслужил славу крутого парня — хотя на следующий день явился на смотр ROTC грязным и со свёрнутой шеей.',
+        paragraphs: [
+          {
+            en: `On the following day there was going to be a schoolwide freshman versus sophomore mudeo (various forms of wrestling and tug of wars that take place in the mud). Late in the evening, into our fraternity comes a whole bunch of sophomores—some from our fraternity and some from outside—and they kidnap us: they want us to be tired the next day so they can win.`,
+            ru: `На следующий день должно было состояться общеуниверситетское «грязео» между первокурсниками и второкурсниками (различные виды борьбы и перетягивания каната в грязи). Поздно вечером в наше братство вваливается толпа второкурсников — и из нашего братства, и со стороны — и похищает нас, чтобы мы вымотались к утру и проиграли.`
+          },
+          {
+            en: `The sophomores tied up all the freshmen relatively easily—except me. I didn't want the guys in the fraternity to find out that I was a "sissy." (I was never any good in sports. I was always terrified if a tennis ball would come over the fence and land near me, because I never could get it over the fence—it usually went about a radian off of where it was supposed to go.) I figured this was a new situation, a new world, and I could make a new reputation. So in order that I wouldn't look like I didn't know how to fight, I fought like a son of a gun as best I could (not knowing what I was doing), and it took three or four guys many tries before they were finally able to tie me up. The sophomores took us to a house, far away in the woods, and tied us all down to a wooden floor with big U tacks.`,
+            ru: `Второкурсники довольно легко связали всех первокурсников — кроме меня. Я не хотел, чтобы парни в братстве узнали, что я «слабак» (в спорте я никогда не был силён: меня бросало в дрожь, если теннисный мяч перелетал через сетку и падал рядом со мной, потому что я никогда не мог перебить его обратно — обычно он летел примерно на радиан в сторону от нужного направления). Я решил, что это новая обстановка, новый мир, и я могу создать себе новую репутацию. Поэтому, чтобы не показаться неумехой в драке, я отбивался как чёрт, как только мог (совсем не умея драться), и трём-четырём парням потребовалось много попыток, прежде чем они наконец смогли меня связать. Второкурсники увезли нас в дом далеко в лесу и привязали всех к деревянному полу большими скобами.`
+          },
+          {
+            en: `I tried all sorts of ways to escape, but there were sophomores guarding us, and none of my tricks worked. I remember distinctly one young man they were afraid to tie down because he was so terrified: his face was pale yellow-green and he was shaking. I found out later he was from Europe—this was in the early thirties—and he didn't realize that these guys all tied down to the floor was some kind of a joke; he knew what kinds of things were going on in Europe. The guy was frightening to look at, he was so scared.`,
+            ru: `Я перепробовал всевозможные способы освободиться, но нас охраняли второкурсники, и ни одна из моих уловок не сработала. Я отчётливо помню одного юношу, которого они даже побоялись привязывать, настолько он был перепуган: лицо у него стало бледно-жёлто-зелёным, и его трясло. Позже я узнал, что он приехал из Европы — дело было в начале тридцатых — и не понимал, что все эти связанные на полу парни — всего лишь студенческий розыгрыш; он знал, какие страшные вещи творились в Европе. На него страшно было смотреть, так он испугался.`
+          },
+          {
+            en: `By the time the night was over, there were only three sophomores guarding twenty of us freshmen, but we didn't know that. The sophomores had driven their cars in and out a few times to make it sound as if there was a lot of activity, and we didn't notice it was always the same cars and the same people. So we didn't win that one.`,
+            ru: `К концу ночи двадцать первокурсников охраняли всего трое второкурсников, но мы об этом не знали. Они несколько раз подъезжали и уезжали на машинах, создавая видимость бурной деятельности, а мы не заметили, что это одни и те же машины и одни и те же люди. В общем, в тот раз мы не победили.`
+          },
+          {
+            en: `My father and mother happened to come up that morning to see how their son was doing in Boston, and the fraternity kept putting them off until we came back from being kidnapped. I was so bedraggled and dirty from struggling so hard to escape and from lack of sleep that they were really horrified to discover what their son looked like at MIT! I had also gotten a stiff neck, and I remember standing in line for inspection that afternoon at ROTC, not being able to look straight forward. The commander grabbed my head and turned it, shouting, "Straighten up!" I winced, as my shoulders went at an angle: "I can't help it, sir!" "Oh, excuse me!" he said, apologetically. Anyway, the fact that I fought so long and hard not to be tied up gave me a terrific reputation, and I never had to worry about that sissy business again—a tremendous relief.`,
+            ru: `Так совпало, что тем утром приехали мои отец и мать проведать, как их сын устроился в Бостоне, и в братстве им всячески тянули время, пока мы не вернулись из плена. Я был настолько потрёпанным и грязным от отчаянных попыток вырваться и бессонной ночи, что родители пришли в настоящий ужас, увидев, как выглядит их сын в MIT! К тому же у меня заклинило шею, и я помню, как днём стоял в строю на смотре военной подготовки (ROTC), не в силах смотреть прямо перед собой. Командир схватил меня за голову и повернул с криком: «Смирно!» Я поморщился, плечи перекосились: «Не могу, сэр!» «О, прошу прощения!» — извиняющимся тоном сказал он. Как бы то ни было, то, что я так долго и упорно сопротивлялся, создало мне потрясающую репутацию, и мне больше никогда не пришлось переживать, что меня сочтут слабаком — огромное облегчение.`
+          }
+        ]
+      },
+      {
+        id: 'ep5',
+        title: '5. «Уравнение Бароналлая» и польза общения со старшекурсниками',
+        pages: 'стр. 5',
+        summaryEn: 'Listening to his senior roommates study theoretical physics, Feynman helped them solve a problem using what he called "Baronallai\'s equation"—since he had only read Bernoulli\'s equation in an encyclopedia and didn\'t know how to pronounce it.',
+        summaryRu: 'Слушая, как его соседи-выпускники готовятся к теоретической физике, Фейнман помог им решить задачу с помощью «уравнения Бароналлая» — он вычитал уравнение Бернулли в энциклопедии и не знал, как оно правильно произносится.',
+        paragraphs: [
+          {
+            en: `I often listened to my roommates—they were both seniors—studying for their theoretical physics course. One day they were working pretty hard on something that seemed pretty clear to me, so I said, "Why don't you use the Baronallai's equation?" "What's that!" they exclaimed. "What are you talking about!" I explained to them what I meant and how it worked in this case, and it solved the problem. It turned out it was Bernoulli's equation that I meant, but I had read all this stuff in the encyclopedia without talking to anybody about it, so I didn't know how to pronounce anything.`,
+            ru: `Я часто слушал, как мои соседи по комнате — оба были старшекурсниками-выпускниками — готовились к курсу теоретической физики. Однажды они долго бились над задачей, которая показалась мне довольно очевидной, и я сказал: «А почему бы вам не использовать уравнение Бароналлая?» «Что это ещё такое?! — воскликнули они. — О чём ты вообще говоришь?» Я объяснил им, что имею в виду и как это работает в данном случае, и это решило задачу. Оказалось, я имел в виду уравнение Бернулли, просто я вычитал всё это в энциклопедии, ни с кем не обсуждая, поэтому понятия не имел, как что произносится.`
+          },
+          {
+            en: `But my roommates were very excited, and from then on they discussed their physics problems with me—I wasn't so lucky with many of them—and the next year, when I took the course, I advanced rapidly. That was a very good way to get educated, working on the senior problems and learning how to pronounce things.`,
+            ru: `Но мои соседи пришли в полный восторг, и с тех пор стали обсуждать свои физические задачи со мной — со многими из них мне уже так не везло, — а на следующий год, когда я сам проходил этот курс, я стремительно продвинулся вперёд. Это был прекрасный способ учиться: разбирать задачи старшекурсников и заодно узнавать, как правильно произносятся термины.`
+          }
+        ]
+      },
+      {
+        id: 'ep6',
+        title: '6. Танцы в отеле и мир глухонемых',
+        pages: 'стр. 5–7',
+        summaryEn: 'At an open ballroom dance, Feynman met two nearly deaf girls who invited him to a hotel. Treating it as an adventure, he went and discovered a joyful dance club for the deaf, learning sign language gestures and feeling like a traveler in a foreign country.',
+        summaryRu: 'На открытых танцах Фейнман познакомился с двумя почти глухими девушками, которые позвали его в отель. Восприняв это как приключение, он поехал и попал на весёлый вечер клуба глухонемых, где выучил несколько жестов и почувствовал себя словно в чужой стране.',
+        paragraphs: [
+          {
+            en: `I liked to go to a place called the Raymor and Playmore Ballroom—two ballrooms that were connected together—on Tuesday nights. My fraternity brothers didn't go to these "open" dances; they preferred their own dances, where the girls they brought were upper crust ones they had met "properly." I didn't care, when I met somebody, where they were from, or what their background was, so I would go to these dances—even though my fraternity brothers disapproved (I was a junior by this time, and they couldn't stop me)—and I had a very good time.`,
+            ru: `По вторникам вечером я любил ходить в заведение под названием «Бальный зал Рэймор и Плеймор» — два соединённых вместе танцевальных зала. Мои братья по братству не ходили на эти «открытые» танцы; они предпочитали свои вечеринки, куда приводили девушек из высшего общества, с которыми познакомились «как положено». А мне при знакомстве было всё равно, откуда человек и какого он круга, поэтому я ходил на эти танцы — хотя братья и не одобряли этого (к тому времени я был уже третьекурсником, и запретить мне они не могли) — и отлично проводил время.`
+          },
+          {
+            en: `One time I danced with a certain girl a few times, and didn't say much. Finally, she said to me, "Who hants vewwy nice-ee." I couldn't quite make it out—she had some difficulty in speech—but I thought she said, "You dance very nicely." "Thank you," I said. "It's been an honor." We went over to a table where a friend of hers had found a boy she was dancing with and we sat, the four of us, together. One girl was very hard of hearing, and the other girl was nearly deaf. When the two girls conversed they would do a large amount of signaling very rapidly back and forth, and grunt a little bit. It didn't bother me; the girl danced well, and she was a nice person.`,
+            ru: `Однажды я несколько раз потанцевал с одной девушкой, почти не разговаривая. Наконец она сказала мне: «Вы таньсуете оцень холосо». Я не сразу разобрал — у неё были трудности с речью, — но догадался, что она сказала: «Вы очень хорошо танцуете». «Спасибо, — ответил я. — Для меня это честь». Мы подошли к столику, где её подруга сидела с парнем, с которым танцевала, и сели вчетвером. Одна девушка очень плохо слышала, а вторая была почти глухой. Разговаривая между собой, они очень быстро обменивались множеством жестов и издавали тихие звуки. Меня это ничуть не смущало: девушка хорошо танцевала и была приятным человеком.`
+          },
+          {
+            en: `After a few more dances, we're sitting at the table again, and there's a large amount of signaling back and forth, back and forth, back and forth, until finally she says something to me which I gathered means, she'd like us to take them to some hotel. I ask the other guy if he wants to go. "What do they want us to go to this hotel for?" he asks. "Hell, I don't know. We didn't talk well enough!" But I don't have to know. It's just fun, seeing what's going to happen; it's an adventure!`,
+            ru: `После ещё нескольких танцев мы снова сидим за столиком, девушки снова долго и оживлённо переговариваются жестами туда-сюда, пока наконец моя спутница не говорит что-то, из чего я понял: она хочет, чтобы мы отвезли их в какой-то отель. Я спрашиваю второго парня, хочет ли он поехать. «Зачем им нужно, чтобы мы поехали с ними в этот отель?» — спрашивает он. «Чёрт его знает, мы же толком не поговорили!» Но мне и не обязательно знать. Просто интересно посмотреть, что будет дальше — это же приключение!`
+          },
+          {
+            en: `The other guy's afraid, so he says no. So I take the two girls in a taxi to the hotel, and discover that there's a dance organized by the deaf and dumb, believe it or not. They all belonged to a club. It turns out many of them can feel the rhythm enough to dance to the music and applaud the band at the end of each number. It was very, very interesting! I felt as if I was in a foreign country and couldn't speak the language: I could speak, but nobody could hear me. Everybody was talking with signs to everybody else, and I couldn't understand anything! I asked my girl to teach me some signs and I learned a few, like you learn a foreign language, just for fun.`,
+            ru: `Второй парень испугался и отказался. Тогда я посадил обеих девушек в такси, привёз в отель и обнаружил, хотите верьте, хотите нет, что там проходит танцевальный вечер, организованный обществом глухонемых. Все они состояли в одном клубе. Оказалось, многие из них достаточно хорошо чувствуют ритм, чтобы танцевать под музыку и аплодировать оркестру после каждого номера. Это было безумно интересно! Я чувствовал себя так, словно попал в чужую страну и не знаю языка: я умел говорить, но никто меня не слышал. Все вокруг общались жестами, а я ничего не понимал! Я попросил свою девушку научить меня нескольким жестам и выучил парочку — как учат иностранный язык, просто ради удовольствия.`
+          },
+          {
+            en: `Everyone was so happy and relaxed with each other, making jokes and smiling all the time; they didn't seem to have any real difficulty of any kind communicating with each other. It was the same as with any other language, except for one thing: as they're making signs to each other, their heads were always turning from one side to the other. I realized what that was. When someone wants to make a side remark or interrupt you, he can't yell, "Hey, Jack!" He can only make a signal, which you won't catch unless you're in the habit of looking around all the time. They were completely comfortable with each other. It was my problem to be comfortable. It was a wonderful experience.`,
+            ru: `Все вокруг были такими счастливыми и раскованными, постоянно шутили и улыбались; казалось, у них не возникало никаких трудностей в общении друг с другом. Всё было как с любым другим языком, за одним исключением: разговаривая жестами, они всё время поворачивали головы из стороны в сторону. Я понял почему: если кто-то хочет вставить реплику или перебить тебя, он не может крикнуть: «Эй, Джек!» Он может только подать знак, который ты не заметишь, если не привык постоянно оглядываться по сторонам. Им было абсолютно комфортно друг с другом — освоиться предстояло именно мне. Это был чудесный опыт.`
+          },
+          {
+            en: `The dance went on for a long time, and when it closed down we went to a cafeteria. They were all ordering things by pointing to them. I remember somebody asking in signs, "Where-are-you-from?" and my girl spelling out "N-e-w Y-o-r-k." I still remember a guy signing to me "Good sport!"—he holds his thumb up, and then touches an imaginary lapel, for "sport." It's a nice system. Everybody was sitting around, making jokes, and getting me into their world very nicely. I wanted to buy a bottle of milk, so I went up to the guy at the counter and mouthed the word "milk" without saying anything. The guy didn't understand. I made the symbol for "milk," which is two fists moving as if you're milking a cow, and he didn't catch that either. I tried to point to the sign that showed the price of milk, but he still didn't catch on. Finally, some stranger nearby ordered milk, and I pointed to it. "Oh! Milk!" he said, as I nodded my head yes. He handed me the bottle, and I said, "Thank you very much!" "You SON of a GUN!" he said, smiling.`,
+            ru: `Танцы длились долго, а когда вечер закончился, мы пошли в кафетерий. Все заказывали еду, просто указывая на неё пальцем. Помню, кто-то спросил жестами: «Откуда ты?», и моя девушка по буквам показала: «Н-ь-ю-Й-о-р-к». Я до сих пор помню парня, показавшего мне жестами «Молодец, свой парень!» — он поднял большой палец вверх, а затем коснулся воображаемого лацкана пиджака, обозначая «щеголь/свой парень». Отличная система. Все сидели, шутили и очень тепло принимали меня в свой мир. Я захотел купить бутылку молока, подошёл к парню за стойкой и беззвучно артикулировал губами слово «молоко». Парень не понял. Я показал жест «молоко» — два кулака двигаются, словно доишь корову, — и этого он тоже не понял. Я попытался указать на табличку с ценой молока, но он всё равно не сообразил. Наконец какой-то незнакомец рядом заказал молоко, и я показал на бутылку. «А-а! Молоко!» — воскликнул продавец, а я закивал. Он протянул мне бутылку, и я громко сказал: «Большое спасибо!» «Ну ты СУКИН СЫН!» — рассмеялся он.`
+          }
+        ]
+      },
+      {
+        id: 'ep7',
+        title: '7. Хрупкость знаний: лекало и ассистент Эйнштейна',
+        pages: 'стр. 7–8',
+        summaryEn: 'Feynman fooled his classmates with a French curve and later puzzled Einstein\'s assistant with a rocket-and-clock problem, showing that people often learn formulas by rote without understanding how to apply them in new situations.',
+        summaryRu: 'Фейнман разыграл однокурсников с помощью лекала, а позже озадачил ассистента Эйнштейна задачей о ракете с часами, показав, что люди часто зазубривают формулы, но не понимают их сути в новой ситуации.',
+        paragraphs: [
+          {
+            en: `I often liked to play tricks on people when I was at MIT. One time, in mechanical drawing class, some joker picked up a French curve (a piece of plastic for drawing smooth curves—a curly, funny-looking thing) and said, "I wonder if the curves on this thing have some special formula?" I thought for a moment and said, "Sure they do. The curves are very special curves. Lemme show ya," and I picked up my French curve and began to turn it slowly. "The French curve is made so that at the lowest point on each curve, no matter how you turn it, the tangent is horizontal."`,
+            ru: `В MIT я часто любил подшучивать над людьми. Однажды на уроке технического черчения какой-то шутник взял в руки лекало (пластиковую линейку для вычерчивания плавных кривых — забавную завитушку) и сказал: «Интересно, есть ли у кривых на этой штуке какая-нибудь особая формула?» Я на секунду задумался и ответил: «Конечно есть. Это совершенно особые кривые. Дай-ка покажу». Я взял своё лекало и начал медленно его вращать: «Лекало устроено так, что в самой нижней точке каждой кривой, как бы ты его ни повернул, касательная всегда горизонтальна».`
+          },
+          {
+            en: `All the guys in the class were holding their French curve up at different angles, holding their pencil up to it at the lowest point and laying it along, and discovering that, sure enough, the tangent is horizontal. They were all excited by this "discovery"—even though they had already gone through a certain amount of calculus and had already "learned" that the derivative (tangent) of the minimum (lowest point) of any curve is zero (horizontal). They didn't put two and two together. They didn't even know what they "knew." I don't know what's the matter with people: they don't learn by understanding; they learn by some other way—by rote, or something. Their knowledge is so fragile!`,
+            ru: `Все парни в классе принялись крутить свои лекала под разными углами, прикладывать карандаш к самой нижней точке и с восторгом обнаруживать, что касательная действительно горизонтальна! Они были в полном восхищении от этого «открытия» — несмотря на то, что уже прошли курс матанализа и уже «выучили», что производная (касательная) в минимуме (низшей точке) любой кривой равна нулю (горизонтальна). Они не смогли сопоставить два и два. Они даже не знали того, что якобы «знали». Не понимаю, что с людьми не так: они учатся не через понимание, а как-то иначе — зубрёжкой или чем-то в этом роде. Насколько же хрупки их знания!`
+          },
+          {
+            en: `I did the same kind of trick four years later at Princeton when I was talking with an experienced character, an assistant of Einstein, who was surely working with gravity all the time. I gave him a problem: You blast off in a rocket which has a clock on board, and there's a clock on the ground. The idea is that you have to be back when the clock on the ground says one hour has passed. Now you want it so that when you come back, your clock is as far ahead as possible. According to Einstein, if you go very high, your clock will go faster, because the higher something is in a gravitational field, the faster its clock goes. But if you try to go too high, since you've only got an hour, you have to go so fast to get there that the speed slows your clock down. So you can't go too high. The question is, exactly what program of speed and height should you make so that you get the maximum time on your clock?`,
+            ru: `Такой же фокус я проделал четыре года спустя в Принстоне, беседуя с опытным физиком, ассистентом Эйнштейна, который постоянно занимался гравитацией. Я задал ему задачу: вы стартуете на ракете с бортовыми часами, а на земле остаются контрольные часы. Нужно вернуться ровно тогда, когда на земных часах пройдёт один час, причём так, чтобы ваши часы ушли как можно дальше вперёд. По Эйнштейну, если подняться очень высоко, часы пойдут быстрее, потому что чем выше объект в гравитационном поле, тем быстрее идут его часы. Но если пытаться забраться слишком высоко, то за один час придётся лететь так быстро, что скорость замедлит ход часов. Значит, слишком высоко забираться нельзя. Вопрос: какой именно график скорости и высоты нужно выбрать, чтобы получить максимум времени на ваших часах?`
+          },
+          {
+            en: `This assistant of Einstein worked on it for quite a bit before he realized that the answer is the real motion of matter. If you shoot something up in a normal way, so that the time it takes the shell to go up and come down is an hour, that's the correct motion. It's the fundamental principle of Einstein's gravity—that is, what's called the "proper time" is at a maximum for the actual curve. But when I put it to him, about a rocket with a clock, he didn't recognize it. It was just like the guys in mechanical drawing class, but this time it wasn't dumb freshmen. So this kind of fragility is, in fact, fairly common, even with more learned people.`,
+            ru: `Этот ассистент Эйнштейна довольно долго корпел над задачей, прежде чем понял, что ответ — это естественное движение тела. Если просто выстрелить снаряд вертикально вверх так, чтобы его полёт вверх и падение вниз заняли один час, это и будет правильная траектория. Это фундаментальный принцип гравитации Эйнштейна: так называемое «собственное время» достигает максимума именно на реальной траектории движения. Но когда я сформулировал это в виде задачи про ракету с часами, он этого принципа не узнал. Всё было точно так же, как с ребятами на уроке черчения, только на этот раз передо мной были не глупые первокурсники. Выходит, такая хрупкость знаний — явление весьма распространённое даже среди весьма учёных людей.`
+          }
+        ]
+      },
+      {
+        id: 'ep8',
+        title: '8. Розыгрыш с перевёрнутыми стаканами в ресторане',
+        pages: 'стр. 8–9',
+        summaryEn: 'Feynman left his ten-cent tip in two nickels under two upside-down water glasses, causing a flood when the hurried waitress lifted both. The next night, he tricked the new waitress into carefully sliding an upside-down empty coffee cup into a soup plate.',
+        summaryRu: 'Фейнман оставил чаевые в виде двух монеток под двумя перевёрнутыми стаканами с водой, устроив потоп, когда торопливая официантка подняла оба стакана. На следующий вечер он подшутил над новой официанткой, заставив её аккуратно сдвигать в суповую тарелку перевёрнутую пустую кофейную чашку.',
+        paragraphs: [
+          {
+            en: `When I was a junior or senior I used to eat at a certain restaurant in Boston. I went there by myself, often on successive evenings. People got to know me, and I had the same waitress all the time. I noticed that they were always in a hurry, rushing around, so one day, just for fun, I left my tip, which was usually ten cents (normal for those days), in two nickels, under two glasses: I filled each glass to the very top, dropped a nickel in, and with a card over it, turned it over so it was upside down on the table. Then I slipped out the card (no water leaks out because no air can come in—the rim is too close to the table for that).`,
+            ru: `На третьем или четвёртом курсе я часто ужинал в одном бостонском ресторане. Я ходил туда один, часто несколько вечеров подряд. Меня там уже знали, и меня всегда обслуживала одна и та же официантка. Я заметил, что персонал там вечно спешит и носится сломя голову, поэтому однажды, просто ради забавы, оставил свои обычные чаевые — десять центов (нормальная сумма для тех времён) — двумя монетками по пять центов под двумя стаканами: наполнил каждый стакан водой до самых краёв, бросил внутрь монетку, накрыл карточкой и перевернул вверх дном на стол. Затем я вытянул карточку (вода не вытекает, потому что воздух не может попасть внутрь — край стакана слишком плотно прилегает к столу).`
+          },
+          {
+            en: `I put the tip under two glasses because I knew they were always in a hurry. If the tip was a dime in one glass, the waitress, in her haste to get the table ready for the next customer, would pick up the glass, the water would spill out, and that would be the end of it. But after she does that with the first glass, what the hell is she going to do with the second one? She can't just have the nerve to lift it up now! On the way out I said to my waitress, "Be careful, Sue. There's something funny about the glasses you gave me—they're filled in on the top, and there's a hole on the bottom!"`,
+            ru: `Я положил чаевые под два стакана, потому что знал, что они вечно торопятся. Будь монетка в десять центов под одним стаканом, официантка, спеша убрать стол для следующего посетителя, просто схватила бы стакан, вода бы вылилась, и на этом всё закончилось. Но после того как она проделает это с первым стаканом, что, чёрт возьми, она станет делать со вторым?! У неё ведь не хватит духу просто поднять и его! Уходя, я сказал своей официантке: «Осторожнее, Сью. С этими стаканами что-то не так — они запаяны сверху, а дырка у них снизу!»`
+          },
+          {
+            en: `The next day I came back, and I had a new waitress. My regular waitress wouldn't have anything to do with me. "Sue's very angry at you," my new waitress said. "After she picked up the first glass and water went all over the place, she called the boss out. They studied it a little bit, but they couldn't spend all day figuring out what to do, so they finally picked up the other one, and water went out again, all over the floor. It was a terrible mess; Sue slipped later in the water. They're all mad at you."`,
+            ru: `На следующий день я пришёл снова, и меня обслуживала уже новая официантка — моя прежняя не желала иметь со мной ничего общего. «Сью на вас страшно сердита, — сказала новая официантка. — Когда она подняла первый стакан и вода разлилась повсюду, она позвала хозяина. Они немного поломали голову, но не могли же они весь день думать, что делать, поэтому в конце концов подняли и второй стакан, и вода снова хлынула на пол. Был ужасный потоп; позже Сью поскользнулась в этой луже. Они все на вас злятся».`
+          },
+          {
+            en: `I laughed. She said, "It's not funny! How would you like it if someone did that to you—what would you do?" "I'd get a soup plate and then slide the glass very carefully over to the edge of the table, and let the water run into the soup plate—it doesn't have to run onto the floor. Then I'd take the nickel out." "Oh, that's a goood idea," she said.`,
+            ru: `Я рассмеялся. Она сказала: «Ничего смешного! Понравилось бы вам, если бы с вами так поступили — что бы вы сделали?» «Я бы взял глубокую суповую тарелку, очень осторожно сдвинул стакан к краю стола и слил воду в тарелку — вовсе не обязательно проливать её на пол. А потом забрал бы монетку». «О, это хоро-о-ошая идея», — протянула она.`
+          },
+          {
+            en: `That evening I left my tip under a coffee cup, which I left upside down on the table. The next night I came and I had the same new waitress. "What's the idea of leaving the cup upside down last time?" "Well, I thought that even though you were in a hurry, you'd have to go back into the kitchen and get a soup plate; then you'd have to sloooowly and carefully slide the cup over to the edge of the table..." "I did that," she complained, "but there was no water in it!"`,
+            ru: `Тем же вечером я оставил чаевые под кофейной чашкой, перевернув её вверх дном на столе. На следующий вечер меня обслуживала та же новая официантка. «И в чём был смысл оставлять чашку вверх дном в прошлый раз?» «Ну, я подумал, что, даже несмотря на спешку, вам придётся пойти на кухню за суповой тарелкой, а потом ме-е-едленно и осторожно сдвигать чашку к краю стола...» «Я так и сделала! — пожаловалась она. — Но там не было воды!»`
+          }
+        ]
+      },
+      {
+        id: 'ep9',
+        title: '9. Кульминация: «Кто украл дверь?» (Шедевр озорства)',
+        pages: 'стр. 9–11',
+        summaryEn: 'After pranksters stole one door from a noisy study room, Feynman secretly hid the second door in the basement. When asked directly—even on the fraternity word of honor—he honestly admitted taking it, yet nobody believed him because they assumed he was joking.',
+        summaryRu: 'После того как шутники сняли одну дверь с комнаты ребят, требовавших тишины, Фейнман тайком спрятал в подвале вторую дверь. Когда его спрашивали напрямую — даже под честное слово братства — он честно признавался, но никто ему не верил, принимая правду за шутку.',
+        paragraphs: [
+          {
+            en: `My masterpiece of mischief happened at the fraternity. One morning I woke up very early, about five o'clock, and couldn't go back to sleep, so I went downstairs from the sleeping rooms and discovered some signs hanging on strings which said things like "DOOR! DOOR! WHO STOLE THE DOOR?" I saw that someone had taken a door off its hinges, and in its place they hung a sign that said, "PLEASE CLOSE THE DOOR!"—the sign that used to be on the door that was missing.`,
+            ru: `Мой главный шедевр озорства случился в братстве. Однажды утром я проснулся очень рано, около пяти часов, и не смог снова уснуть, поэтому спустился из спален вниз и обнаружил развешанные на верёвочках таблички с надписями вроде: «ДВЕРЬ! ДВЕРЬ! КТО УКРАЛ ДВЕРЬ?» Я увидел, что кто-то снял дверь с петель, а на её место повесил табличку «ПОЖАЛУЙСТА, ЗАКРЫВАЙТЕ ДВЕРЬ!» — ту самую, которая раньше висела на пропавшей двери.`
+          },
+          {
+            en: `I immediately figured out what the idea was. In that room a guy named Pete Bernays and a couple of other guys liked to work very hard, and always wanted it quiet. If you wandered into their room looking for something, or to ask them how they did problem such and such, when you would leave you would always hear these guys scream, "Please close the door!" Somebody had gotten tired of this, no doubt, and had taken the door off. Now this room, it so happened, had two doors, the way it was built, so I got an idea: I took the other door off its hinges, carried it downstairs, and hid it in the basement behind the oil tank. Then I quietly went back upstairs and went to bed.`,
+            ru: `Я мгновенно сообразил, в чём дело. В этой комнате жил парень по имени Пит Бернейс и ещё пара ребят, которые любили усердно заниматься и всегда требовали тишины. Если заглянуть к ним за какой-нибудь вещью или спросить, как решается такая-то задача, на выходе неизменно слышался их крик: «Пожалуйста, закройте дверь!» Кому-то это, без сомнения, надоело, и он снял дверь. Так уж вышло, что по планировке в этой комнате было две двери, и у меня родилась идея: я снял с петель вторую дверь, снёс её вниз и спрятал в подвале за масляным баком. Затем тихо поднялся наверх и лёг спать.`
+          },
+          {
+            en: `Later in the morning I made believe I woke up and came downstairs a little late. The other guys were milling around, and Pete and his friends were all upset: The doors to their room were missing, and they had to study, blah, blah, blah, blah. I was coming down the stairs and they said, "Feynman! Did you take the doors?" "Oh, yeah!" I said. "I took the door. You can see the scratches on my knuckles here, that I got when my hands scraped against the wall as I was carrying it down into the basement." They weren't satisfied with my answer; in fact, they didn't believe me.`,
+            ru: `Позже утром я сделал вид, что только проснулся, и спустился немного с опозданием. Ребята толпились вокруг, Пит с друзьями были страшно расстроены: двери в их комнату пропали, а им надо заниматься, бла-бла-бла. Я спускался по лестнице, и они спросили: «Фейнман! Это ты утащил двери?» «Ага! — ответил я. — Это я взял дверь. Вот посмотрите на царапины на костяшках пальцев — я ободрал руки о стену, когда тащил её вниз в подвал». Мой ответ их не устроил; на самом деле они мне просто не поверили.`
+          },
+          {
+            en: `The guys who took the first door had left so many clues—the handwriting on the signs, for instance—that they were soon found out. My idea was that when it was found out who stole the first door, everybody would think they also stole the other door. It worked perfectly: The guys who took the first door were pummeled and tortured and worked on by everybody, until finally, with much pain and difficulty, they convinced their tormentors that they had only taken one door, unbelievable as it might be. I listened to all this, and I was happy.`,
+            ru: `Ребята, утащившие первую дверь, оставили столько улик — почерк на табличках, например, — что их быстро вычислили. Мой расчёт состоял в том, что, когда найдут похитителей первой двери, все решат, что вторую тоже унесли они. Сработало идеально: ребят, снявших первую дверь, все принялись мутузить, пытать и допрашивать, пока наконец с большим трудом и болью они не убедили своих мучителей, что брали только одну дверь, каким бы невероятным это ни казалось. Я всё это слушал и был счастлив.`
+          },
+          {
+            en: `The other door stayed missing for a whole week, and it became more and more important to the guys who were trying to study in that room that the other door be found. Finally, in order to solve the problem, the president of the fraternity says at the dinner table, "We have to solve this problem of the other door. I haven't been able to solve the problem myself, so I would like suggestions from the rest of you as to how to straighten this out, because Pete and the others are trying to study." Somebody makes a suggestion, then someone else.`,
+            ru: `Вторая дверь пропадала целую неделю, и для ребят, пытавшихся заниматься в той комнате, найти её становилось всё важнее. Наконец, чтобы решить проблему, президент братства за ужином сказал: «Мы должны разобраться с этой второй дверью. Сам я не смог решить эту задачу, поэтому жду от вас предложений, как уладить дело, ведь Питу и остальным нужно учиться». Кто-то выдвигает предложение, потом другой.`
+          },
+          {
+            en: `After a little while, I get up and make a suggestion. "All right," I say in a sarcastic voice, "whoever you are who stole the door, we know you're wonderful. You're so clever! We can't figure out who you are, so you must be some sort of super-genius. You don't have to tell us who you are; all we want to know is where the door is. So if you will leave a note somewhere, telling us where the door is, we will honor you and admit forever that you are a super-marvel, that you are so smart that you could take the other door without our being able to figure out who you are. But for God's sake, just leave the note somewhere, and we will be forever grateful to you for it."`,
+            ru: `Немного погодя встаю я и вношу своё предложение. «Ну хорошо, — говорю я саркастическим тоном, — кто бы ты ни был, похититель двери, мы признаём, что ты великолепен. Ты так умён! Мы не можем вычислить, кто ты, так что ты, должно быть, какой-то супергений. Тебе не нужно называть себя; всё, что мы хотим знать, — это где дверь. Поэтому, если ты оставишь где-нибудь записку с указанием, где находится дверь, мы прославим тебя и навеки признаем, что ты суперчудо и настолько умён, что сумел утащить вторую дверь, а мы не смогли тебя раскусить. Но ради бога, просто оставь где-нибудь записку, и мы будем тебе вечно благодарны».`
+          },
+          {
+            en: `The next guy makes his suggestion: "I have another idea," he says. "I think that you, as president, should ask each man on his word of honor towards the fraternity to say whether he took the door or not." The president says, "That's a very good idea. On the fraternity word of honor!" So he goes around the table, and asks each guy, one by one: "Jack, did you take the door?" "No, sir, I did not take the door." "Tim: Did you take the door?" "No, sir! I did not take the door!" "Maurice. Did you take the door?" "No, I did not take the door, sir." "Feynman, did you take the door?" "Yeah, I took the door." "Cut it out, Feynman; this is serious! Sam! Did you take the door..."—it went all the way around. Everyone was shocked. There must be some real rat in the fraternity who didn't respect the fraternity word of honor!`,
+            ru: `Следующий парень выдвигает свою идею: «У меня другое предложение. Я считаю, что ты как президент должен спросить каждого под честное слово братства, брал он дверь или нет». Президент говорит: «Отличная идея. Под честное слово братства!» И вот он обходит стол и спрашивает каждого по очереди: «Джек, ты брал дверь?» «Нет, сэр, я не брал дверь». «Тим: ты брал дверь?» «Нет, сэр! Я не брал дверь!» «Морис. Ты брал дверь?» «Нет, я не брал дверь, сэр». «Фейнман, ты брал дверь?» «Ага, я взял дверь». «Прекрати, Фейнман, это серьёзно! Сэм! Ты брал дверь...» — и так по всему кругу. Все были потрясены: в братстве завёлся настоящий предатель, который не уважает честное слово братства!`
+          },
+          {
+            en: `That night I left a note with a little picture of the oil tank and the door next to it, and the next day they found the door and put it back. Sometime later I finally admitted to taking the other door, and I was accused by everybody of lying. They couldn't remember what I had said. All they could remember was their conclusion after the president of the fraternity had gone around the table and asked everybody, that nobody admitted taking the door. The idea they remembered, but not the words. People often think I'm a faker, but I'm usually honest, in a certain way—in such a way that often nobody believes me!`,
+            ru: `Той ночью я оставил записку с маленьким рисунком масляного бака и стоящей рядом двери, и на следующий день дверь нашли и поставили на место. Некоторое время спустя я наконец признался, что это я унёс вторую дверь, и все обвинили меня во вранье. Они не могли вспомнить, что именно я тогда сказал. Всё, что отложилось у них в памяти после того, как президент обошёл стол и всех опросил, — это их собственный вывод, что никто не признался в краже двери. Идею они запомнили, а вот точные слова — нет. Люди часто думают, что я притворщик, но я обычно говорю правду — просто таким способом, что мне почти никогда не верят!`
+          }
+        ]
+      },
+      {
+        id: 'ep10',
+        title: 'Бонус в конце файла: «Latin or Italian?» (Начало следующей главы)',
+        pages: 'стр. 11',
+        summaryEn: 'At the bottom of the last page, a new story begins about how young Feynman loved listening to the emotional rolling sounds of an Italian radio station in Brooklyn.',
+        summaryRu: 'В самом низу последней страницы начинается следующая история о том, как юный Фейнман обожал слушать эмоциональную, певучую речь на итальянском радио в Бруклине.',
+        paragraphs: [
+          {
+            en: `Latin or Italian? There was an Italian radio station in Brooklyn, and as a boy I used to listen to it all the time. I LOVed the ROLLing SOUNds going over me, as if I was in the ocean, and the waves weren't very high. I used to sit there and have the water come over me, in this BEAUtiful iTALian. In the Italian programs there was always some kind of family situation where there were discussions and arguments between the mother and father: High voice: "Nio teco TIEto capeto TUtto." Loud, low voice: "DRO tone pala Tutto!!" (with hand slapping). It was great! So I learned to make all these emotions: I could cry; I could laugh; all this stuff. Italian is a lovely language. There were a number of Italian people living near us in New York. Once while I was riding my bicycle, some Italian truck driver got upset at me, leaned out of his truck, and, gesturing, yelled something like, "Me aRRUcha LAMpe etta Tiche!"`,
+            ru: `«Латынь или итальянский?» В Бруклине была итальянская радиостанция, и мальчишкой я слушал её постоянно. Мне ужасно нравились эти раскатистые звуки, накрывавшие меня, словно я лежу в океане, где волны не слишком высоки. Я сидел и позволял этой волне прекрасного итальянского языка окатывать меня с головы до ног. В итальянских радиопостановках вечно разыгрывались какие-нибудь семейные сцены со спорами и ссорами между матерью и отцом: высокий голос: «Нио теко ТЬЕто капето ТУтто». Громкий низкий голос: «ДРО тоне пала Тутто!!» (с хлопком ладони). Это было здорово! Так я научился изображать все эти эмоции: мог плакать, мог смеяться — всё что угодно. Итальянский — чудесный язык. Рядом с нами в Нью-Йорке жило много итальянцев. Однажды, когда я ехал на велосипеде, какой-то водитель грузовика, итальянец, рассердился на меня, высунулся из кабины и, размахивая руками, крикнул что-то вроде: «Ме аРРУча ЛАМпе этта Тиче!»`
+          }
+        ]
+      }
+    ];
+
+    // ==================== DATA: 18 COMPREHENSION Q&A ====================
+    const QA_LIST = [
+      {
+        q: "1. What did Feynman learn while working at his aunt's hotel switchboard?",
+        hints: "innovation, complicated, switchboard, real world",
+        en: "He tried to improve the switchboard so he could answer calls faster, but his aunt got angry because it seemed too complicated. From this, Feynman learned that innovation is a very difficult thing in the real world.",
+        ru: "Он попытался усовершенствовать коммутатор, чтобы быстрее отвечать на звонки, но тётя рассердилась, потому что система показалась ей слишком сложной. Из этого Фейнман усвоил, что нововведения очень трудно внедрять в реальном мире."
+      },
+      {
+        q: "2. Why did Feynman join Phi Beta Delta at MIT, and what good advice did they give him?",
+        hints: "fraternity, pledges, first-year calculus exam, course",
+        en: "In those days, Jewish students were not accepted into other fraternities. The guys from Phi Beta Delta were friendly and advised him to take the first-year calculus exam right away so he wouldn't have to take the course.",
+        ru: "В те времена еврейских студентов не принимали в другие братства. Ребята из Phi Beta Delta оказались дружелюбными и посоветовали ему сразу сдать экзамен по матанализу за первый курс, чтобы не ходить на этот предмет."
+      },
+      {
+        q: "3. What compromise had Phi Beta Delta made just before Feynman arrived?",
+        hints: "compromise, grade level, dances, social",
+        en: "The fraternity had been split between studious guys and socialite guys. They agreed to help each other: the studious members helped everyone maintain a minimum grade level, while the social members got everyone dates and taught them how to dance.",
+        ru: "Братство было расколото между «ботаниками» и тусовщиками. Они договорились помогать друг другу: «ботаники» помогали всем держать нужный уровень успеваемости, а общительные ребята находили всем пары и учили танцевать."
+      },
+      {
+        q: "4. What happened when Feynman invited a waitress to the fraternity dance?",
+        hints: "waitress, proper date, upperclassmen, confidence",
+        en: "Feynman proudly asked a nice restaurant waitress to the dance on his own, but the upperclassmen were horrified because they thought she wasn't a 'proper' date. They went to the restaurant, talked her out of it, and found him another girl.",
+        ru: "Фейнман с гордостью сам пригласил на танцы милую официантку, но старшекурсники ужаснулись, сочтя её «неподходящей» парой. Они пошли в ресторан, отговорили её и нашли ему другую девушку."
+      },
+      {
+        q: "5. How did Maurice Meyer find the way back to town during the winter hazing?",
+        hints: "blindfolded, frozen lake, telephone wires, central station",
+        en: "While the other freshmen were panicking near a frozen lake in the middle of nowhere, Maurice Meyer stayed cheerful and noticed that where there were more telephone wires on the poles, the line led toward the central station in town.",
+        ru: "Пока остальные первокурсники паниковали у замёрзшего озера в глуши, Морис Мейер не унывал и заметил, что там, где на столбах больше телефонных проводов, линия ведёт к центральной станции в городе."
+      },
+      {
+        q: "6. Why did Feynman fight so fiercely when the sophomores kidnapped the freshmen?",
+        hints: "sophomores, mudeo, sissy, reputation, ROTC",
+        en: "Feynman was bad at sports and didn't want anyone to think he was a 'sissy.' He fought so hard that it took three or four sophomores many tries to tie him up, which earned him a tough reputation—even though he ended up with a stiff neck at ROTC inspection.",
+        ru: "Фейнман был слаб в спорте и не хотел, чтобы его считали «слабаком». Он отбивался так яростно, что трём-четырём второкурсникам с трудом удалось его связать, что создало ему крутую репутацию — пусть даже на смотре ROTC он стоял со свёрнутой шеей."
+      },
+      {
+        q: "7. Why was one of the kidnapped freshmen so terrified?",
+        hints: "Europe, early thirties, joke, pale",
+        en: "That freshman had recently come from Europe in the early 1930s. Because of the dangerous political events happening there, he didn't realize being tied to the floor was just a college prank.",
+        ru: "Этот первокурсник недавно приехал из Европы в начале 1930-х годов. Зная о страшных событиях, происходивших там, он не понял, что привязывание к полу — всего лишь студенческий розыгрыш."
+      },
+      {
+        q: "8. What was the story with 'Baronallai's equation'?",
+        hints: "seniors, theoretical physics, Bernoulli's equation, encyclopedia, pronounce",
+        en: "Feynman helped his senior roommates solve a theoretical physics problem using what he called 'Baronallai's equation.' He meant Bernoulli's equation, but because he had only read it in an encyclopedia, he didn't know how to pronounce it.",
+        ru: "Фейнман помог своим соседям-выпускникам решить задачу по теоретической физике с помощью «уравнения Бароналлая». Он имел в виду уравнение Бернулли, но так как читал его только в энциклопедии, не знал, как оно произносится."
+      },
+      {
+        q: "9. Where did the two girls from the ballroom take Feynman, and what surprised him there?",
+        hints: "Raymor and Playmore Ballroom, deaf, sign language, foreign country",
+        en: "They took him in a taxi to a hotel where a club for the deaf and dumb was holding a dance. Feynman was amazed to see them dancing to the rhythm of the music and felt as if he were in a happy foreign country whose language he didn't speak.",
+        ru: "Они отвезли его на такси в отель, где проходили танцы клуба глухонемых. Фейнман поразился тому, как они танцуют, чувствуя ритм музыки, и почувствовал себя словно в весёлой чужой стране, языка которой не знает."
+      },
+      {
+        q: "10. What detail did Feynman notice about how deaf people converse in sign language?",
+        hints: "heads turning, interrupt, signal",
+        en: "He noticed their heads were always turning from side to side while signing. Because someone cannot yell 'Hey, Jack!' to interrupt, you have to look around constantly to catch visual signals.",
+        ru: "Он заметил, что во время беседы жестами их головы постоянно поворачиваются из стороны в сторону. Поскольку нельзя крикнуть «Эй, Джек!», чтобы перебить, нужно постоянно оглядываться, чтобы заметить визуальный знак."
+      },
+      {
+        q: "11. How did Feynman finally manage to buy milk at the cafeteria?",
+        hints: "cafeteria, mouthed, milking a cow, stranger",
+        en: "First he silently mouthed the word 'milk,' then mimed milking a cow, and then pointed to the price sign, but the counterman didn't understand. Finally, another customer ordered milk, Feynman pointed to it, and the counterman laughed when Feynman thanked him out loud.",
+        ru: "Сначала он беззвучно произнёс слово «молоко», затем изобразил дойку коровы, потом показал на ценник, но продавец не понял. Наконец другой посетитель заказал молоко, Фейнман показал на бутылку, и продавец рассмеялся, когда Фейнман громко поблагодарил его."
+      },
+      {
+        q: "12. How did Feynman trick his classmates with a French curve?",
+        hints: "mechanical drawing class, French curve, tangent, derivative, minimum",
+        en: "He told them a French curve was specially designed so that the tangent at its lowest point is always horizontal. They were amazed, forgetting they had already learned in calculus that the derivative at the minimum of any curve is zero.",
+        ru: "Он сказал им, что лекало специально сконструировано так, чтобы касательная в его нижней точке всегда была горизонтальной. Они пришли в восторг, забыв, что уже проходили в матанализе, что производная в минимуме любой кривой равна нулю."
+      },
+      {
+        q: "13. What did Feynman prove with the rocket-and-clock problem he gave to Einstein's assistant?",
+        hints: "gravitational field, proper time, actual curve, fragile knowledge",
+        en: "He asked what trajectory maximizes the time on a rocket's clock during a one-hour trip. Even Einstein's assistant struggled to recognize that it is simply the natural free-fall path of a shell—showing that 'fragile knowledge' affects even top scientists.",
+        ru: "Он спросил, какая траектория максимизирует время на бортовых часах ракеты за часовой полёт. Даже ассистент Эйнштейна не сразу узнал в этом естественную траекторию снаряда — это показало, что «хрупкость знаний» свойственна даже выдающимся учёным."
+      },
+      {
+        q: "14. How did Feynman's tip prank with two water glasses work?",
+        hints: "two nickels, upside down, rim, leak, soup plate",
+        en: "He placed two nickels under two glasses filled to the brim and turned upside down so water wouldn't leak out. The hurried waitress lifted the first glass, spilled water everywhere, and then she and the boss lifted the second one too, flooding the floor.",
+        ru: "Он положил две монетки по пять центов под два полных до краёв и перевёрнутых стакана, из которых не вытекала вода. Торопливая официантка подняла первый стакан, разлила воду, а затем вместе с хозяином подняла и второй, залив весь пол."
+      },
+      {
+        q: "15. How did Feynman prank the new waitress the following evening?",
+        hints: "coffee cup, soup plate, slowly, no water",
+        en: "After explaining that she should slide a glass into a soup plate, Feynman left an upside-down coffee cup on the table. She carefully slid it into a soup plate, only to discover there was no water inside at all.",
+        ru: "Объяснив ей, что стакан нужно сдвигать в суповую тарелку, Фейнман вечером оставил на столе перевёрнутую кофейную чашку. Она осторожно сдвинула её в тарелку и обнаружила, что воды внутри вообще не было."
+      },
+      {
+        q: "16. Why did Feynman steal the second door at the fraternity, and where did he hide it?",
+        hints: "Pete Bernays, Please close the door, hinges, basement, oil tank",
+        en: "Someone had stolen one door from Pete Bernays's room because those guys always yelled 'Please close the door!' Since the room had two doors, Feynman took the second one off its hinges and hid it in the basement behind the oil tank.",
+        ru: "Кто-то украл одну дверь из комнаты Пита Бернейса, потому что жившие там ребята вечно кричали «Пожалуйста, закройте дверь!». Поскольку в комнате было две двери, Фейнман снял вторую с петель и спрятал в подвале за масляным баком."
+      },
+      {
+        q: "17. Why didn't anyone believe Feynman when he admitted taking the door?",
+        hints: "scratches on knuckles, word of honor, sarcastic, conclusion",
+        en: "Feynman openly admitted taking the door—both right away (showing scratches on his knuckles) and later on the fraternity word of honor—but everyone assumed he was joking. Later, they only remembered their conclusion that nobody had confessed.",
+        ru: "Фейнман открыто признался, что взял дверь — и сразу (показывая царапины на костяшках), и позже под честное слово братства, — но все решили, что он шутит. Позже они помнили только свой вывод, что никто не признался."
+      },
+      {
+        q: "18. What is the main takeaway of Chapter 3 about Richard Feynman's personality?",
+        hints: "curiosity, sense of humor, understanding vs rote, honest",
+        en: "Feynman combines deep scientific curiosity and independent thinking with a playful sense of humor. He dislikes rote memorization and social snobbery, and loves testing both physical principles and human psychology.",
+        ru: "Фейнман сочетает глубокую научную любознательность и независимость мышления с озорным чувством юмора. Он не любит зубрёжку и снобизм, обожая проверять на практике как законы физики, так и человеческую психологию."
+      }
+    ];
+
+    // ==================== DATA: RETELLING STEPS & SPEAKING ====================
+    const RETELLING_STEPS = [
+      {
+        step: "1. Вступление и атмосфера MIT (Introduction & Fraternity Life)",
+        cues: ["MIT", "Jewish fraternity Phi Beta Delta", "compromise", "grade level vs dances", "waitress"],
+        text: "Chapter 3 of Richard Feynman's book describes his student years at MIT in the 1930s. He joined a Jewish fraternity called Phi Beta Delta, where the members had made a smart compromise: the studious guys helped everyone maintain their grade level, while the social guys taught the shy students how to dance and get dates. When Feynman proudly invited a nice waitress to a dance on his own, the snobbish upperclassmen thought she was not 'proper' and talked her out of it."
+      },
+      {
+        step: "2. Посвящение и испытание на стойкость (Hazing & Kidnapping)",
+        cues: ["blindfolded", "frozen lake", "Maurice Meyer", "telephone wires", "kidnapped", "sissy"],
+        text: "During freshman hazing, pledges were left blindfolded by a frozen lake in winter. While everyone panicked, a cheerful guy named Maurice Meyer noticed that more telephone wires on the poles led toward the central station and guided them straight back to town. Later, sophomores kidnapped the freshmen before a mud competition. Determined not to look like a 'sissy,' Feynman fought fiercely before being tied up, earning a tough reputation."
+      },
+      {
+        step: "3. Учёба и танцы в клубе глухонемых (Physics & Deaf Club Adventure)",
+        cues: ["Baronallai's / Bernoulli's equation", "pronounce", "ballroom", "deaf club", "sign language"],
+        text: "Feynman also learned a lot by listening to his senior roommates study theoretical physics—even though he once mispronounced Bernoulli's equation as 'Baronallai's equation' because he had only read it in an encyclopedia. On Tuesday nights, he went to open ballroom dances. One evening, two nearly deaf girls invited him to a hotel, where he discovered a joyful dance club for the deaf and learned some sign language."
+      },
+      {
+        step: "4. Хрупкость знаний и розыгрыш в ресторане (Fragile Knowledge & Water Glasses)",
+        cues: ["French curve", "tangent / derivative", "Einstein's assistant", "rote", "two nickels", "upside down"],
+        text: "Feynman loved showing how 'fragile' people's knowledge is when they learn by rote. He tricked classmates using a French curve and puzzled Einstein's assistant with a rocket-and-clock problem based on the principle of proper time. In a Boston restaurant, he also left his tip under two upside-down water glasses, causing a flood, and the next night tricked a new waitress with an empty upside-down coffee cup."
+      },
+      {
+        step: "5. Кульминация: «Кто украл дверь?» (The Stolen Door Finale)",
+        cues: ["Pete Bernays", "two doors", "basement / oil tank", "word of honor", "honest"],
+        text: "His masterpiece of mischief happened when someone stole a door from Pete Bernays's study room because those guys always yelled 'Please close the door!' Since the room had two doors, Feynman hid the second one in the basement behind the oil tank. When asked—even on the fraternity word of honor—he honestly said 'Yeah, I took the door,' yet nobody believed him. In the end, he left a drawing showing where it was, proving his motto that he tells the truth in such a way that nobody believes him."
+      }
+    ];
+
+    const CONNECTORS = [
+      "Chapter 3 of Richard Feynman's memoir is set at MIT...",
+      "One of the funniest episodes happens when...",
+      "Besides playing pranks, Feynman was deeply interested in...",
+      "To prove that people often learn by rote, he...",
+      "The climax of the chapter is the story about...",
+      "What I find most amusing is that...",
+      "To sum up, this chapter shows that Feynman..."
+    ];
+
+    const FAV_EPISODES_DATA = [
+      {
+        id: 'ep9',
+        label: 'История с украденной дверью («Who Stole the Door?»)',
+        en: "the finale episode about the stolen door, where Feynman hid the second door behind the oil tank and then openly admitted it on the fraternity word of honor, yet nobody believed him",
+        ru: "финальный эпизод про украденную дверь, где Фейнман спрятал вторую дверь за баком, а затем открыто признался под честное слово братства, но ему никто не поверил"
+      },
+      {
+        id: 'ep8',
+        label: 'Розыгрыш с перевёрнутыми стаканами и пустой чашкой в ресторане',
+        en: "the restaurant prank with the two upside-down water glasses and the empty coffee cup the next evening",
+        ru: "розыгрыш в ресторане с двумя перевёрнутыми стаканами воды и пустой кофейной чашкой на следующий вечер"
+      },
+      {
+        id: 'ep3',
+        label: 'Морис Мейер и поиск дороги по телефонным проводам зимой',
+        en: "the winter hazing story where Maurice Meyer kept joking in the middle of nowhere and used the number of telephone wires to lead everyone back to town",
+        ru: "история о зимнем посвящении, где Морис Мейер не переставал шутить в глуши и по количеству телефонных проводов вывел всех в город"
+      },
+      {
+        id: 'ep7',
+        label: 'Эксперимент с лекалом и задачка для ассистента Эйнштейна',
+        en: "the scenes with the French curve and Einstein's assistant, which brilliantly illustrate the difference between rote learning and true understanding",
+        ru: "сцены с лекалом и ассистентом Эйнштейна, которые блестяще показывают разницу между зубрёжкой и настоящим пониманием"
+      },
+      {
+        id: 'ep6',
+        label: 'Танцы в клубе глухонемых и покупка молока в кафетерии',
+        en: "his spontaneous adventure at the deaf club dance in the hotel and his funny attempt to order a bottle of milk using gestures",
+        ru: "его спонтанное приключение на танцах в клубе глухонемых и забавная попытка заказать бутылку молока жестами"
+      }
+    ];
+
+    const FAV_REASONS_DATA = [
+      {
+        id: 'funny',
+        label: 'Искромётный юмор и психологическая точность',
+        en: "it is hilarious and shows how cleverly Feynman understood human psychology—people expect lies, so they completely miss the plain truth",
+        ru: "это невероятно смешно и показывает, как тонко Фейнман понимал психологию людей: все ждут обмана и поэтому не замечают чистую правду"
+      },
+      {
+        id: 'psychology',
+        label: 'Глубокая мысль о настоящем понимании вместо зубрёжки',
+        en: "it carries a very practical lesson for students: memorizing formulas by rote creates 'fragile knowledge' unless you truly understand the core principle",
+        ru: "в этом есть очень полезный урок для студентов: зубрёжка формул создаёт «хрупкие знания», если не понимать самой сути"
+      },
+      {
+        id: 'openness',
+        label: 'Открытость Фейнмана и отсутствие снобизма',
+        en: "it highlights Feynman's genuine curiosity and lack of snobbery—he treated everyone equally and turned unfamiliar situations into exciting adventures",
+        ru: "это подчёркивает искреннюю любознательность Фейнмана и отсутствие снобизма — он ко всем относился на равных и превращал непривычные ситуации в увлекательные приключения"
+      }
+    ];
+
+    // ==================== STATE & PERSISTENCE ====================
+    let state = {
+      learnedWords: [],
+      masteredWords: [],
+      qaNotes: {},
+      retellingDraft: '',
+      favoriteEpisodes: ['ep9'],
+      favoriteReasons: ['funny', 'psychology']
+    };
+
+    let currentVocabMode = 'list';
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let quizScore = 0;
+    let quizTotal = 0;
+    let cueMode = false;
+    let activePopoverWordId = null;
+
+    async function loadProgress() {
+      try {
+        const res = await fetch('/api/progress');
+        if (res.ok) {
+          const data = await res.json();
+          state = { ...state, ...data };
+        }
+      } catch (e) {
+        const local = localStorage.getItem('feynman_ch3_progress');
+        if (local) state = { ...state, ...JSON.parse(local) };
+      }
+      updateHeaderStats();
+      renderReader();
+      renderVocab();
+      renderQA();
+      renderRetelling();
+      renderSpeaking();
+    }
+
+    async function saveProgress() {
+      updateHeaderStats();
+      localStorage.setItem('feynman_ch3_progress', JSON.stringify(state));
+      try {
+        await fetch('/api/progress', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+      } catch (e) {}
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('savedCountPill').textContent = `⭐ Запомнено слов: ${state.learnedWords.length} / 49`;
+      document.getElementById('masteredCountPill').textContent = `✅ Выучено в тестах: ${state.masteredWords.length} / 49`;
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+      if (tabId === 'speaking') renderSpeaking();
+    }
+
+    // ==================== SPEECH SYNTHESIS ====================
+    function speakText(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.94;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ==================== TAB 1: READER ====================
+    function highlightGlossaryInText(text) {
+      let result = text;
+      // Сортируем от длинных фраз к коротким, чтобы фразы вроде "Bernoulli's equation" не разбивались на "equation"
+      const patterns = [];
+      GLOSSARY.forEach(item => {
+        const variants = item.match ? item.match : [item.term];
+        variants.forEach(v => patterns.push({ phrase: v, id: item.id }));
+      });
+      patterns.sort((a, b) => b.phrase.length - a.phrase.length);
+
+      const placeholders = [];
+      patterns.forEach(({ phrase, id }) => {
+        const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`\\b(${escaped})\\b`, 'gi');
+        result = result.replace(regex, (matched) => {
+          const token = `___GLOSS_${placeholders.length}___`;
+          const isSaved = state.learnedWords.includes(id);
+          placeholders.push(
+            `<span class="glossary-term ${isSaved ? 'saved' : ''}" onclick="openWordPopover(${id})">${matched}</span>`
+          );
+          return token;
+        });
+      });
+
+      placeholders.forEach((html, idx) => {
+        result = result.replace(`___GLOSS_${idx}___`, html);
+      });
+      return result;
+    }
+
+    function renderReader() {
+      const nav = document.getElementById('episodeNav');
+      const container = document.getElementById('readerContainer');
+
+      nav.innerHTML = EPISODES.map(ep =>
+        `<a href="#${ep.id}" class="ep-chip">${ep.title.split(':')[0]} (${ep.pages})</a>`
+      ).join('');
+
+      container.innerHTML = EPISODES.map((ep, epIdx) => `
+        <article class="episode-card" id="${ep.id}">
+          <div class="episode-header">
+            <h2>${ep.title}</h2>
+            <span class="page-badge">${ep.pages}</span>
+          </div>
+          ${ep.paragraphs.map((p, pIdx) => `
+            <div class="para-block">
+              <div class="en-text">${highlightGlossaryInText(p.en)}</div>
+              <div class="para-controls">
+                <button class="btn" onclick="toggleParaRu('ru_${epIdx}_${pIdx}', this)">🇷🇺 Показать перевод</button>
+                <button class="btn" onclick="speakEpisodePara(${epIdx}, ${pIdx})">🔊 Озвучить абзац</button>
+              </div>
+              <div class="ru-text" id="ru_${epIdx}_${pIdx}">${p.ru}</div>
+            </div>
+          `).join('')}
+          <div class="episode-summary">
+            <strong>📌 Суть эпизода (для пересказа):</strong><br/>
+            <span style="font-family:Georgia,serif;">${ep.summaryEn}</span>
+            <button class="btn" style="padding:2px 8px; margin-left:6px;" onclick="speakEpisodeSummary(${epIdx})">🔊</button>
+            <div style="color:var(--text-muted); margin-top:4px;">${ep.summaryRu}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function speakEpisodePara(epIdx, pIdx) {
+      speakText(EPISODES[epIdx].paragraphs[pIdx].en);
+    }
+
+    function speakEpisodeSummary(epIdx) {
+      speakText(EPISODES[epIdx].summaryEn);
+    }
+
+    function toggleParaRu(id, btn) {
+      const el = document.getElementById(id);
+      const shown = el.classList.toggle('visible');
+      btn.textContent = shown ? '🙈 Скрыть перевод' : '🇷🇺 Показать перевод';
+    }
+
+    function toggleAllTranslations(show) {
+      document.querySelectorAll('.ru-text').forEach(el => {
+        el.classList.toggle('visible', show);
+      });
+      document.querySelectorAll('.para-controls .btn:first-child').forEach(btn => {
+        btn.textContent = show ? '🙈 Скрыть перевод' : '🇷🇺 Показать перевод';
+      });
+    }
+
+    function openWordPopover(id) {
+      const item = GLOSSARY.find(w => w.id === id);
+      if (!item) return;
+      activePopoverWordId = id;
+      document.getElementById('popWord').textContent = `${item.id}. ${item.term}`;
+      document.getElementById('popIpa').textContent = item.ipa;
+      document.getElementById('popRu').textContent = item.ru;
+      document.getElementById('popCtx').textContent = item.ctx;
+      document.getElementById('popSpeakBtn').onclick = () => speakText(item.term);
+
+      const isSaved = state.learnedWords.includes(id);
+      const saveBtn = document.getElementById('popSaveBtn');
+      saveBtn.textContent = isSaved ? '✅ В списке запомненных (убрать)' : '⭐ Запомнить слово';
+      saveBtn.className = isSaved ? 'btn success' : 'btn primary';
+      saveBtn.onclick = () => {
+        toggleLearnedWord(id);
+        openWordPopover(id);
+      };
+
+      document.getElementById('wordPopover').classList.add('open');
+      speakText(item.term);
+    }
+
+    function closePopover() {
+      document.getElementById('wordPopover').classList.remove('open');
+    }
+
+    function toggleLearnedWord(id) {
+      if (state.learnedWords.includes(id)) {
+        state.learnedWords = state.learnedWords.filter(x => x !== id);
+      } else {
+        state.learnedWords.push(id);
+      }
+      saveProgress();
+      renderReader();
+      renderVocab();
+      renderSpeaking();
+    }
+
+    function toggleMasteredWord(id, val) {
+      if (val && !state.masteredWords.includes(id)) {
+        state.masteredWords.push(id);
+      } else if (!val) {
+        state.masteredWords = state.masteredWords.filter(x => x !== id);
+      }
+      saveProgress();
+      renderVocab();
+    }
+
+    // ==================== TAB 2: VOCABULARY TRAINER ====================
+    function getFilteredVocab() {
+      const filter = document.getElementById('vocabFilter').value;
+      if (filter === 'science') return GLOSSARY.filter(w => w.cat === 'science');
+      if (filter === 'university') return GLOSSARY.filter(w => w.cat === 'university');
+      if (filter === 'saved') return GLOSSARY.filter(w => state.learnedWords.includes(w.id));
+      if (filter === 'unmastered') return GLOSSARY.filter(w => !state.masteredWords.includes(w.id));
+      return GLOSSARY;
+    }
+
+    function setVocabMode(mode) {
+      currentVocabMode = mode;
+      ['vModeList', 'vModeCards', 'vModeContext', 'vModeQuiz'].forEach(id => {
+        document.getElementById(id).classList.remove('primary');
+      });
+      const map = { list: 'vModeList', cards: 'vModeCards', context: 'vModeContext', quiz: 'vModeQuiz' };
+      document.getElementById(map[mode]).classList.add('primary');
+      fcIndex = 0;
+      fcFlipped = false;
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const list = getFilteredVocab();
+      const box = document.getElementById('vocabWorkspace');
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="qa-card">В этом фильтре пока нет слов. Попробуйте выбрать «Все слова (49)» или отметьте слова звёздочкой ⭐ в ридере!</div>`;
+        return;
+      }
+
+      if (currentVocabMode === 'list') {
+        box.innerHTML = `<div class="vocab-grid">${list.map(w => {
+          const isSaved = state.learnedWords.includes(w.id);
+          const isMastered = state.masteredWords.includes(w.id);
+          return `
+            <div class="vocab-item">
+              <div>
+                <div style="display:flex; justify-content:space-between; gap:8px;">
+                  <strong style="font-size:1.05rem; color:var(--primary);">${w.id}. ${w.term}</strong>
+                  <span style="font-family:monospace; font-size:0.82rem; color:var(--text-muted);">${w.ipa}</span>
+                </div>
+                <div style="font-weight:700; color:var(--success); margin:4px 0;">${w.ru}</div>
+                <div style="font-size:0.83rem; font-style:italic; color:var(--text-muted);">${w.ctx}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                <button class="btn" onclick="speakText('${w.term.replace(/'/g, "\\'")}')">🔊</button>
+                <button class="btn ${isSaved ? 'success' : ''}" onclick="toggleLearnedWord(${w.id})">${isSaved ? '⭐ Запомнила' : '☆ В мой список'}</button>
+                <button class="btn ${isMastered ? 'accent' : ''}" onclick="toggleMasteredWord(${w.id}, ${!isMastered})">${isMastered ? '✅ Выучено' : 'Учу'}</button>
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`;
+      } else if (currentVocabMode === 'cards') {
+        if (fcIndex >= list.length) fcIndex = 0;
+        const w = list[fcIndex];
+        box.innerHTML = `
+          <div class="flashcard-stage">
+            <div style="margin-bottom:10px; font-weight:600; color:var(--text-muted);">Карточка ${fcIndex + 1} из ${list.length} (нажмите на карточку, чтобы перевернуть)</div>
+            <div class="flashcard" onclick="fcFlipped = !fcFlipped; renderVocab();">
+              ${!fcFlipped ? `
+                <div class="fc-word">${w.term}</div>
+                <div class="fc-ipa">${w.ipa}</div>
+                <button class="btn" onclick="event.stopPropagation(); speakText('${w.term.replace(/'/g, "\\'")}')">🔊 Произнести слово</button>
+              ` : `
+                <div class="fc-ru">${w.ru}</div>
+                <div class="fc-ctx">${w.ctx}</div>
+              `}
+            </div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn" onclick="fcIndex = (fcIndex - 1 + ${list.length}) % ${list.length}; fcFlipped = false; renderVocab();">← Назад</button>
+              <button class="btn accent" onclick="toggleLearnedWord(${w.id})">${state.learnedWords.includes(w.id) ? '⭐ В списке запомненных' : '☆ Добавить в запомненные'}</button>
+              <button class="btn success" onclick="toggleMasteredWord(${w.id}, true); fcIndex = (fcIndex + 1) % ${list.length}; fcFlipped = false; renderVocab();">✅ Знаю отлично →</button>
+              <button class="btn" onclick="fcIndex = (fcIndex + 1) % ${list.length}; fcFlipped = false; renderVocab();">Дальше →</button>
+            </div>
+          </div>
+        `;
+      } else if (currentVocabMode === 'context') {
+        renderContextQuestion(list);
+      } else if (currentVocabMode === 'quiz') {
+        renderQuizQuestion(list);
+      }
+    }
+
+    function renderContextQuestion(list) {
+      const box = document.getElementById('vocabWorkspace');
+      const target = list[Math.floor(Math.random() * list.length)];
+      const variants = target.match ? target.match : [target.term];
+      let maskedCtx = target.ctx;
+      variants.forEach(v => {
+        const esc = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        maskedCtx = maskedCtx.replace(new RegExp(esc, 'gi'), '________');
+      });
+
+      const distractors = GLOSSARY.filter(w => w.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      box.innerHTML = `
+        <div class="quiz-box">
+          <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">КОНТЕКСТНЫЙ ТРЕНАЖЁР: Вставьте слово из текста главы</div>
+          <p style="font-family:Georgia,serif; font-size:1.2rem; margin:16px 0; padding:14px; background:var(--bg); border-radius:10px;">
+            "${maskedCtx}"
+          </p>
+          <div style="color:var(--accent); font-weight:700;">Подсказка (перевод): ${target.ru}</div>
+          <div class="quiz-options">
+            ${options.map(opt => `
+              <button class="quiz-opt" onclick="checkQuizAnswer(this, ${opt.id === target.id}, ${target.id}, 'context')">
+                ${opt.term} <span style="font-weight:400; color:var(--text-muted);">${opt.ipa}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizQuestion(list) {
+      const box = document.getElementById('vocabWorkspace');
+      const target = list[Math.floor(Math.random() * list.length)];
+      const enToRu = Math.random() > 0.4;
+      const distractors = GLOSSARY.filter(w => w.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      box.innerHTML = `
+        <div class="quiz-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); font-weight:700;">
+            <span>БЛИЦ-ТЕСТ НА ПЕРЕВОД</span>
+            <span>Счёт: ${quizScore} / ${quizTotal}</span>
+          </div>
+          <div style="font-size:1.45rem; font-weight:800; color:var(--primary); margin:16px 0;">
+            ${enToRu ? `${target.term} <span style="font-size:0.95rem; font-weight:400; color:var(--text-muted);">${target.ipa}</span>` : target.ru}
+          </div>
+          <div class="quiz-options">
+            ${options.map(opt => `
+              <button class="quiz-opt" onclick="checkQuizAnswer(this, ${opt.id === target.id}, ${target.id}, 'quiz')">
+                ${enToRu ? opt.ru : opt.term}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuizAnswer(btn, isCorrect, targetId, mode) {
+      if (btn.parentElement.dataset.answered) return;
+      btn.parentElement.dataset.answered = '1';
+      quizTotal++;
+      const target = GLOSSARY.find(w => w.id === targetId);
+      speakText(target.term);
+
+      if (isCorrect) {
+        quizScore++;
+        btn.classList.add('correct');
+        if (!state.masteredWords.includes(targetId)) {
+          state.masteredWords.push(targetId);
+          saveProgress();
+        }
+      } else {
+        btn.classList.add('wrong');
+      }
+
+      setTimeout(() => {
+        const list = getFilteredVocab();
+        if (mode === 'context') renderContextQuestion(list);
+        else renderQuizQuestion(list);
+      }, 950);
+    }
+
+    // ==================== TAB 3: Q&A ====================
+    let allQAShown = false;
+
+    function renderQA() {
+      const container = document.getElementById('qaContainer');
+      container.innerHTML = QA_LIST.map((item, idx) => `
+        <div class="qa-card">
+          <div style="font-weight:800; font-size:1.05rem; color:var(--primary);">${item.q}</div>
+          <div style="font-size:0.82rem; color:var(--accent); margin-top:4px;">💡 Опорные слова: <strong>${item.hints}</strong></div>
+          <textarea rows="2" placeholder="Напишите или набросайте ваш ответ на английском..." oninput="state.qaNotes[${idx}] = this.value; saveProgress();">${state.qaNotes[idx] || ''}</textarea>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn primary" onclick="toggleSingleQA(${idx})">👁 Эталонный ответ</button>
+            <button class="btn" onclick="speakText(QA_LIST[${idx}].en)">🔊 Озвучить ответ</button>
+          </div>
+          <div class="model-answer" id="qa_ans_${idx}">
+            <div style="font-family:Georgia,serif; font-weight:600;">${item.en}</div>
+            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">${item.ru}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSingleQA(idx) {
+      document.getElementById('qa_ans_' + idx).classList.toggle('visible');
+    }
+
+    function toggleAllQA() {
+      allQAShown = !allQAShown;
+      document.querySelectorAll('.model-answer').forEach(el => {
+        el.classList.toggle('visible', allQAShown);
+      });
+    }
+
+    // ==================== TAB 4: RETELLING ====================
+    function renderRetelling() {
+      const stepsBox = document.getElementById('retellingSteps');
+      stepsBox.innerHTML = RETELLING_STEPS.map((st, idx) => `
+        <div class="qa-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h3 style="color:var(--primary); font-size:1.02rem;">${st.step}</h3>
+            <button class="btn" onclick="speakText(RETELLING_STEPS[${idx}].text)">🔊</button>
+          </div>
+          <div style="margin:8px 0;">
+            ${st.cues.map(c => `<span class="pill" style="display:inline-block; margin:2px; font-size:0.78rem;">🔑 ${c}</span>`).join('')}
+          </div>
+          ${!cueMode ? `<p style="font-family:Georgia,serif; font-size:0.96rem; margin:8px 0;">${st.text}</p>` : `<p style="color:var(--accent); font-size:0.88rem; margin:8px 0;"><em>Режим суфлёра активен: перескажите этот блок, опираясь только на ключевые слова выше!</em></p>`}
+          <button class="btn primary" onclick="appendToRetelling(${idx})">+ Добавить этот блок в черновик</button>
+        </div>
+      `).join('');
+
+      document.getElementById('connectorsBox').innerHTML = CONNECTORS.map(c =>
+        `<span class="connector-chip" onclick="insertConnector('${c.replace(/'/g, "\\'")}')">+ ${c}</span>`
+      ).join('');
+
+      const draftEl = document.getElementById('retellingDraft');
+      draftEl.value = state.retellingDraft || '';
+      draftEl.oninput = () => {
+        state.retellingDraft = draftEl.value;
+        saveProgress();
+      };
+    }
+
+    function toggleCueMode() {
+      cueMode = !cueMode;
+      document.getElementById('cueToggleBtn').textContent = cueMode
+        ? '🎯 Режим суфлёра: ВКЛ (без подсказок)'
+        : '🎯 Режим суфлёра: ВЫКЛ';
+      renderRetelling();
+    }
+
+    function appendToRetelling(idx) {
+      const draftEl = document.getElementById('retellingDraft');
+      draftEl.value = (draftEl.value ? draftEl.value + '\n\n' : '') + RETELLING_STEPS[idx].text;
+      state.retellingDraft = draftEl.value;
+      saveProgress();
+    }
+
+    function insertConnector(phrase) {
+      const draftEl = document.getElementById('retellingDraft');
+      draftEl.value = (draftEl.value ? draftEl.value + ' ' : '') + phrase + ' ';
+      state.retellingDraft = draftEl.value;
+      saveProgress();
+      draftEl.focus();
+    }
+
+    function fillFullRetellingTemplate() {
+      const draftEl = document.getElementById('retellingDraft');
+      draftEl.value = RETELLING_STEPS.map(s => s.text).join('\n\n');
+      state.retellingDraft = draftEl.value;
+      saveProgress();
+    }
+
+    function clearRetellingDraft() {
+      const draftEl = document.getElementById('retellingDraft');
+      draftEl.value = '';
+      state.retellingDraft = '';
+      saveProgress();
+    }
+
+    // ==================== TAB 5: SPEAKING PREP ====================
+    function renderSpeaking() {
+      // 1. Favorite episodes checkboxes
+      const epBox = document.getElementById('favEpisodesCheckboxes');
+      epBox.innerHTML = FAV_EPISODES_DATA.map(ep => {
+        const checked = state.favoriteEpisodes.includes(ep.id);
+        return `
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:6px 10px; background:var(--bg); border-radius:8px;">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFavEpisode('${ep.id}')" />
+            <span>${ep.label}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 2. Reasons checkboxes
+      const rBox = document.getElementById('favReasonsCheckboxes');
+      rBox.innerHTML = FAV_REASONS_DATA.map(r => {
+        const checked = state.favoriteReasons.includes(r.id);
+        return `
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:6px 10px; background:var(--bg); border-radius:8px;">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFavReason('${r.id}')" />
+            <span>${r.label}</span>
+          </label>
+        `;
+      }).join('');
+
+      // Generate speech for favorites
+      const selectedEps = FAV_EPISODES_DATA.filter(e => state.favoriteEpisodes.includes(e.id));
+      const selectedReasons = FAV_REASONS_DATA.filter(r => state.favoriteReasons.includes(r.id));
+
+      if (selectedEps.length === 0) {
+        document.getElementById('favSpeechEn').textContent = "Выберите хотя бы один эпизод выше.";
+        document.getElementById('favSpeechRu').textContent = "";
+      } else {
+        const epEnText = selectedEps.map(e => e.en).join(", as well as ");
+        const epRuText = selectedEps.map(e => e.ru).join(", а также ");
+        const reasonEnText = selectedReasons.length
+          ? " What I liked most about it is that " + selectedReasons.map(r => r.en).join(". Moreover, ") + "."
+          : "";
+        const reasonRuText = selectedReasons.length
+          ? " Больше всего мне понравилось то, что " + selectedReasons.map(r => r.ru).join(". Более того, ") + "."
+          : "";
+
+        document.getElementById('favSpeechEn').textContent =
+          `Personally, my favorite part of this chapter is ${epEnText}.${reasonEnText} Overall, Feynman's style is super engaging and easy to picture.`;
+        document.getElementById('favSpeechRu').textContent =
+          `Перевод: Лично мне больше всего в этой главе понравился ${epRuText}.${reasonRuText} В целом стиль Фейнмана невероятно увлекательный и живой.`;
+      }
+
+      // 3. Learned words showcase
+      const savedObjs = GLOSSARY.filter(w => state.learnedWords.includes(w.id));
+      const sampleWords = savedObjs.length > 0 ? savedObjs : GLOSSARY.filter(w => [17, 18, 19, 38, 46, 47].includes(w.id));
+
+      const introNote = savedObjs.length === 0
+        ? `<div style="font-size:0.82rem; color:var(--accent); margin-bottom:8px;">ℹ️ Вы пока не отметили слова звёздочкой ⭐, поэтому ниже показан стартовый набор из 6 выразительных слов главы. Отметьте любые слова в ридере или словаре — и текст обновится под вас!</div>`
+        : '';
+
+      const wordPhrases = sampleWords.slice(0, 8).map(w => `"${w.term}" (${w.ru})`).join(", ");
+      document.getElementById('wordsSpeechEn').innerHTML =
+        `${introNote}"While reading this chapter, I learned and memorized several useful English words and idioms. For example: ${wordPhrases}. Knowing these expressions helped me understand both the university life at MIT and Feynman's physics tricks much better."`;
+
+      document.getElementById('savedWordsTable').innerHTML = `
+        <strong>Шпаргалка по выбранным словам (${sampleWords.length}):</strong>
+        <div style="display:grid; gap:6px; margin-top:8px;">
+          ${sampleWords.map(w => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:var(--bg); border-radius:8px;">
+              <div>
+                <strong>${w.term}</strong> <span style="font-family:monospace; font-size:0.82rem; color:var(--text-muted);">${w.ipa}</span>
+                — <span style="color:var(--success); font-weight:600;">${w.ru}</span>
+              </div>
+              <button class="btn" style="padding:3px 8px;" onclick="speakText('${w.term.replace(/'/g, "\\'")}')">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleFavEpisode(id) {
+      if (state.favoriteEpisodes.includes(id)) {
+        state.favoriteEpisodes = state.favoriteEpisodes.filter(x => x !== id);
+      } else {
+        state.favoriteEpisodes.push(id);
+      }
+      saveProgress();
+      renderSpeaking();
+    }
+
+    function toggleFavReason(id) {
+      if (state.favoriteReasons.includes(id)) {
+        state.favoriteReasons = state.favoriteReasons.filter(x => x !== id);
+      } else {
+        state.favoriteReasons.push(id);
+      }
+      saveProgress();
+      renderSpeaking();
+    }
+
+    function startSelfCheckModal() {
+      const savedObjs = GLOSSARY.filter(w => state.learnedWords.includes(w.id));
+      const pool = savedObjs.length > 0 ? savedObjs : GLOSSARY.slice(0, 10);
+      const randomWord = pool[Math.floor(Math.random() * pool.length)];
+      const answer = prompt(`Мини-проверка! Как переводится на русский выражение:\n\n"${randomWord.term}" ${randomWord.ipa}?`);
+      if (answer !== null) {
+        alert(`Ваш ответ: "${answer}"\nПравильный перевод по глоссарию: "${randomWord.ru}"\n\nКонтекст в книге: ${randomWord.ctx}`);
+      }
+    }
+
+    // Boot
+    loadProgress();
+  </script>
+</body>
+</html>
+
